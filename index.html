@@ -180,13 +180,14 @@ nav button.active{color:var(--accent);font-weight:600}
     "einleitung": "Neun Tage vom Golf von Thailand bis an den River Kwai: Höhle mit Lichtstrahl, Bergtour über dem Meer, Nebelmeer im Dschungel, Wasserfälle und die Death Railway. Ab Samstag mit Mietwagen, Rückgabe am Flughafen Suvarnabhumi. Alles hier ist ein Vorschlag – was offen ist, steht unten unter „Noch zu entscheiden“.",
     "anstehend": [
       [true, "Route festgelegt – mit Kaeng Krachan (ohne Zelt)", false],
-      [false, "Mietwagen Hua Hin → Suvarnabhumi buchen (Abholung Sa 12.12.)", true],
+      [false, "Mietwagen besprechen und buchen (Abholung Sa 12.12.)", true],
       [false, "Hotel Prachuap buchen – langes Wochenende, wird knapp", true],
       [false, "Hotels Kaeng Krachan und Kanchanaburi buchen", true],
       [false, "Mo 14.: Jeep für Panoen Thung anmelden (Hotel oder Park anrufen)", false],
       [false, "Freund: Sa 19. in Bangkok bleiben oder nach Trat fliegen?", false]
     ],
     "entscheiden": [
+      {"frage": "Welchen Mietwagen nehmen wir – und wo buchen?", "optionen": ["Toyota Yaris, 7 Tage ca. 243 € (Automatik)", "Toyota Altis, größer, ca. 315 € (Automatik)", "Buchen über Booking.com (kostenlos stornierbar bis 48 Std. vor Abholung) oder direkt bei Thai Rent A Car – gleicher Preis"], "tab": "infos"},
       {"frage": "Kaeng Krachan mit Nebelmeer (Mo/Di) – machen wir das?", "optionen": ["Ja, mit Jeep zum Panoen Thung (4:30 Uhr aufstehen)", "Nein, über Phetchaburi direkt nach Kanchanaburi"], "tag": "2026-12-14"},
       {"frage": "Freitag 18.12. – was machen wir?", "optionen": ["Ruhetag in Kanchanaburi (Plan)", "Amphawa: Abendmarkt + Glühwürmchen", "Floßhaus am River Kwai Noi"], "tag": "2026-12-18"},
       {"frage": "Welche Hotels nehmen wir?", "optionen": ["Favoriten (gelb markiert)", "Andere – siehe Tab Unterkunft"], "tab": "unterkunft"}
@@ -386,15 +387,16 @@ nav button.active{color:var(--accent);font-weight:600}
     ]
   },
   "mietwagen": {
-    "status": "Noch offen – Einwegmiete Hua Hin → Suvarnabhumi ist schwer zu finden.",
+    "status": "Noch nicht gebucht – online möglich: Thai Rent A Car, ab 8.934,50 THB (ca. 243 €).",
     "punkte": [
-      "Abholung Sa 12.12. ca. 11 Uhr in Hua Hin, Rückgabe Sa 19.12. bis ca. 17 Uhr am Flughafen Suvarnabhumi (7 Tage).",
-      "DiscoverCars (09.12.): für diese Strecke keine Angebote, weder ab Flughafen Hua Hin noch ab Stadt.",
-      "Hertz: Einweg-Rückgabe überall in Thailand möglich, ab 5 Miettagen ohne Einweggebühr – direkt anfragen.",
-      "Weitere Anbieter in Hua Hin: Thai Rent a Car, Avis/Budget, Sixt, Chic Car Rent, Drive Car Rental – Einweg direkt am Telefon oder per Mail anfragen.",
-      "Vollkasko ohne Selbstbeteiligung nehmen. Ein normaler Pkw reicht – zum Panoen Thung fahren wir mit dem Jeep des Parks."
+      "Thai Rent A Car (geprüft 09.12.): Abholung Hua Hin Downtown Sa 12.12. 11 Uhr, Rückgabe Suvarnabhumi Sa 19.12. 15 Uhr, 7 Tage.",
+      "Toyota Yaris Ativ Automatik (o. ä.) 8.934,50 THB (ca. 243 €), Toyota Altis 11.556 THB (ca. 315 €). Unbegrenzte Kilometer, Basis-Versicherung inklusive.",
+      "Booking.com: gleiche Preise bei gleichen Zeiten. Enthalten: CDW (Schäden am Mietwagen), Diebstahlschutz, Haftpflicht; kostenlos stornierbar bis 48 Std. vor Abholung.",
+      "Achtung Zeiten: Rückgabe später als die Abholzeit kann als 8. Tag zählen (Booking: 12:00 bis 17:00 = 283 €).",
+      "Vor dem Buchen klären: Selbstbeteiligung und Kaution. CDW ist keine Vollkasko ohne Selbstbeteiligung.",
+      "Mitbringen: Pass, Führerschein, Kreditkarte."
     ],
-    "links": [["Hertz Suvarnabhumi (Einweg-Regeln)", "https://www.hertz.com/us/en/location/thailand/bangkok/bkkt50"], ["DiscoverCars Hua Hin", "https://www.discovercars.com/thailand/hua-hin/hua-hin-airport-hhq"], ["Booking.com Mietwagen", "https://www.booking.com/cars/index.de.html"]]
+    "links": [["Thai Rent A Car: Buchung", "https://thairentacar.com/en/"]]
   },
   "fluege": [
     ["Uwe", "Sa 19.12., 21:00 ab Suvarnabhumi (BKK) nach Australien"],
@@ -411,6 +413,7 @@ nav button.active{color:var(--accent);font-weight:600}
     ["📱", "Grab", "In Kanchanaburi und Prachuap gibt es Grab-Taxis, in den Parks nicht."]
   ],
   "versionen": [
+    {"nr": "1.1", "datum": "09.12.2026", "neu": ["Mietwagen: Angebote und Preise ergänzt, Auswahl steht unter „Noch zu entscheiden“"]},
     {"nr": "1.0", "datum": "09.12.2026", "neu": ["Erste Version: Tagesplan, Unterkünfte mit Preisen, Karte, Mietwagen- und Fluginfos"]}
   ]
 }
