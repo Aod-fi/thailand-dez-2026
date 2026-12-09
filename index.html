@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thailand Roadtrip</title>
+<meta name="theme-color" content="#0f6b6b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14201f" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thailand Trip">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f6b6b'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+  integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{
+  --bg:#f3f1ec; --card:#fffdf9; --ink:#1d2827; --muted:#5d6a68; --line:#dcd6ca;
+  --accent:#0f6b6b; --accent-ink:#fff; --ok:#2e7d4f; --warn:#b7791f; --bad:#b23b3b;
+  --chip:#e8e4da; --fav:#fff4d6; --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111918; --card:#1a2423; --ink:#e7ecea; --muted:#9aa8a5; --line:#2c3836;
+    --accent:#6cc3bd; --accent-ink:#0c1312; --ok:#6fcf97; --warn:#e0b05a; --bad:#ef7d7d;
+    --chip:#24302e; --fav:#2c2a1d; --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{padding:20px 16px 12px;max-width:760px;margin:0 auto}
+body:not([data-tab="uebersicht"]) header{padding:12px 16px 0}
+body:not([data-tab="uebersicht"]) header h1{font-size:18px;color:var(--muted)}
+body:not([data-tab="uebersicht"]) header .sub{display:none}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:15px}
+main{max-width:760px;margin:0 auto;padding:0 16px}
+section{display:none}
+section.active{display:block}
+h2{font-size:19px;margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.card h3{margin:0 0 2px;font-size:18px;line-height:1.3}
+.countdown{font-size:15px;color:var(--accent);font-weight:600;margin-top:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{appearance:none;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;
+  font:inherit;color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.tile b{display:block;font-size:16px;margin:4px 0 2px}
+.tile span{color:var(--muted);font-size:13.5px;line-height:1.35;display:block}
+.tile .ico{font-size:24px}
+.todo{list-style:none;padding:0;margin:0}
+.todo li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.todo li:last-child{border-bottom:0}
+.todo li.done{color:var(--muted);text-decoration:line-through}
+.todo li.eilig span:last-child::after{content:" · eilig";color:var(--bad);font-weight:600;font-size:13px}
+.chip{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap;display:inline-block}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.day{scroll-margin-top:60px}
+.day .date{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:8px;font-size:12.5px;font-weight:600;padding:1px 8px;margin-bottom:6px}
+.day.today{outline:2px solid var(--accent)}
+ol.plan{list-style:none;padding:0;margin:10px 0 0}
+ol.plan li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+ol.plan li b{color:var(--accent);font-variant-numeric:tabular-nums;font-size:14px}
+.hint{font-size:14.5px;margin:4px 0;display:flex;gap:8px}
+.hint i{font-style:normal;flex:none}
+.opt{background:var(--chip);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14.5px}
+.opt b{display:block;margin-bottom:2px}
+.wx{font-size:14px;color:var(--muted);margin-top:6px}
+details{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:14.5px}
+.src{font-size:13px;color:var(--muted);margin-top:8px}
+.src a,.note a{color:var(--accent)}
+.note{font-size:14px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+a.btn,button.btn{appearance:none;border:1px solid var(--accent);background:transparent;color:var(--accent);
+  border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+a.btn.primary,button.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.hotel{border-top:1px solid var(--line);padding:10px 0}
+.hotel:first-of-type{border-top:0}
+.hotel.fav{background:var(--fav);margin:0 -16px;padding:10px 16px}
+.hotel .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.hotel .top a{color:var(--ink);font-weight:600;text-decoration:none}
+.hotel .top a:hover{text-decoration:underline}
+.hotel .price{font-weight:700;white-space:nowrap}
+.hotel .info{font-size:14px;color:var(--muted)}
+.badge{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:6px;font-size:11.5px;font-weight:700;padding:0 6px;margin-left:6px;vertical-align:2px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+button.chip{appearance:none;border:1px solid var(--line);font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;padding:5px 11px}
+button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.filterbar{position:sticky;top:0;z-index:900;background:var(--bg);padding:8px 0 6px;margin:0;overflow-x:auto;flex-wrap:nowrap}
+#map{height:62vh;min-height:320px;border-radius:14px;border:1px solid var(--line);margin-top:12px}
+.num-pin{background:var(--accent);color:var(--accent-ink);border:2px solid #fff;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.prog-pin{background:var(--card);border:2px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:15px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--muted);width:38%;padding-right:10px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);
+  display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:1000}
+nav button{flex:1;max-width:190px;appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;
+  padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button .ico{font-size:20px;line-height:1}
+nav button.active{color:var(--accent);font-weight:600}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);
+  padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:2000}
+.toast.show{opacity:1}
+.version{font-size:13px;color:var(--muted);text-align:center;margin:20px 0 8px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="titel"></h1>
+  <div class="sub" id="untertitel"></div>
+</header>
+
+<main>
+  <section id="tab-uebersicht" class="active">
+    <div class="countdown" id="countdown"></div>
+    <div class="card"><p style="margin:0" id="einleitung"></p></div>
+    <h2>Was gerade ansteht</h2>
+    <div class="card"><ul class="todo" id="anstehend"></ul></div>
+    <h2>Noch zu entscheiden</h2>
+    <div id="entscheiden"></div>
+    <h2>Auf einen Blick</h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="card" id="neu"></div>
+    <p class="version" id="version"></p>
+  </section>
+
+  <section id="tab-tage">
+    <h2>Tag für Tag</h2>
+    <div class="jump filterbar" id="tag-jump" role="toolbar" aria-label="Zu Tag springen"></div>
+    <div id="tage"></div>
+  </section>
+
+  <section id="tab-unterkunft">
+    <h2>Unterkünfte</h2>
+    <p class="note" id="u-stand"></p>
+    <div id="unterkuenfte"></div>
+  </section>
+
+  <section id="tab-karte">
+    <h2>Karte</h2>
+    <p class="note">Hotel-Pins zeigen nur den Ort – die genaue Lage steht im Inserat.</p>
+    <div class="jump" id="map-filter" role="toolbar" aria-label="Karte filtern"></div>
+    <div id="map"></div>
+  </section>
+
+  <section id="tab-infos">
+    <h2>Mietwagen</h2>
+    <div class="card" id="mietwagen"></div>
+    <h2>Flüge am 19.12.</h2>
+    <div class="card" id="fluege"></div>
+    <h2>Gut zu wissen</h2>
+    <div class="card" id="infos"></div>
+  </section>
+</main>
+
+<nav>
+  <button data-tab="uebersicht" class="active"><span class="ico">🌴</span>Übersicht</button>
+  <button data-tab="tage"><span class="ico">📅</span>Tage</button>
+  <button data-tab="unterkunft"><span class="ico">🏨</span>Unterkunft</button>
+  <button data-tab="karte"><span class="ico">🗺️</span>Karte</button>
+  <button data-tab="infos"><span class="ico">🚗</span>Infos</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<!-- Inhalte: nur hier im JSON-Block pflegen, nicht im Code. Keine Buchungsnummern, Adressen oder Telefonnummern privater Personen. -->
+<script type="application/json" id="trip-data">
+{
+  "trip": {
+    "titel": "Thailand Roadtrip",
+    "untertitel": "Hua Hin → Prachuap → Kaeng Krachan → Kanchanaburi → Bangkok · 11.–19.12.2026",
+    "from": "2026-12-11",
+    "to": "2026-12-19"
+  },
+  "uebersicht": {
+    "einleitung": "Neun Tage vom Golf von Thailand bis an den River Kwai: Höhle mit Lichtstrahl, Bergtour über dem Meer, Nebelmeer im Dschungel, Wasserfälle und die Death Railway. Ab Samstag mit Mietwagen, Rückgabe am Flughafen Suvarnabhumi. Alles hier ist ein Vorschlag – was offen ist, steht unten unter „Noch zu entscheiden“.",
+    "anstehend": [
+      [true, "Route festgelegt – mit Kaeng Krachan (ohne Zelt)", false],
+      [false, "Mietwagen Hua Hin → Suvarnabhumi buchen (Abholung Sa 12.12.)", true],
+      [false, "Hotel Prachuap buchen – langes Wochenende, wird knapp", true],
+      [false, "Hotels Kaeng Krachan und Kanchanaburi buchen", true],
+      [false, "Mo 14.: Jeep für Panoen Thung anmelden (Hotel oder Park anrufen)", false],
+      [false, "Freund: Sa 19. in Bangkok bleiben oder nach Trat fliegen?", false]
+    ],
+    "entscheiden": [
+      {"frage": "Kaeng Krachan mit Nebelmeer (Mo/Di) – machen wir das?", "optionen": ["Ja, mit Jeep zum Panoen Thung (4:30 Uhr aufstehen)", "Nein, über Phetchaburi direkt nach Kanchanaburi"], "tag": "2026-12-14"},
+      {"frage": "Freitag 18.12. – was machen wir?", "optionen": ["Ruhetag in Kanchanaburi (Plan)", "Amphawa: Abendmarkt + Glühwürmchen", "Floßhaus am River Kwai Noi"], "tag": "2026-12-18"},
+      {"frage": "Welche Hotels nehmen wir?", "optionen": ["Favoriten (gelb markiert)", "Andere – siehe Tab Unterkunft"], "tab": "unterkunft"}
+    ]
+  },
+  "orte": [
+    {"id": "huahin", "name": "Hua Hin", "lat": 12.5684, "lng": 99.9577, "typ": "stopp"},
+    {"id": "phrayanakhon", "name": "Phraya Nakhon Cave", "lat": 12.1976, "lng": 100.0114, "typ": "programm", "icon": "🕳️"},
+    {"id": "bangpu", "name": "Bang Pu (Strand, Bootsanleger)", "lat": 12.2390, "lng": 99.9879, "typ": "programm", "icon": "⛵"},
+    {"id": "buengbua", "name": "Bueng Bua Boardwalk", "query": "Bueng Bua Wood Boardwalk Sam Roi Yot", "typ": "programm", "icon": "🪷"},
+    {"id": "aomanao", "name": "Ao Manao (Strand)", "lat": 11.7749, "lng": 99.8050, "typ": "programm", "icon": "🏖️"},
+    {"id": "lommuak", "name": "Khao Lom Muak", "lat": 11.7853, "lng": 99.8167, "typ": "programm", "icon": "⛰️"},
+    {"id": "chongkrachok", "name": "Khao Chong Krachok (Affen-Tempel)", "lat": 11.8155, "lng": 99.7982, "typ": "programm", "icon": "🐒"},
+    {"id": "kkhq", "name": "Kaeng Krachan Parkzentrale", "lat": 12.8849, "lng": 99.6332, "typ": "programm", "icon": "🌲"},
+    {"id": "bankrang", "name": "Ban Krang (Jeep-Start)", "lat": 12.7993, "lng": 99.4543, "typ": "programm", "icon": "🚙"},
+    {"id": "panoenthung", "name": "Panoen Thung (Nebelmeer)", "lat": 12.8669, "lng": 99.3715, "typ": "programm", "icon": "🌫️"},
+    {"id": "bruecke", "name": "Brücke am River Kwai", "lat": 14.0404, "lng": 99.5035, "typ": "programm", "icon": "🌉"},
+    {"id": "friedhof", "name": "Kriegsfriedhof Don Rak", "lat": 14.0313, "lng": 99.5256, "typ": "programm", "icon": "🕊️"},
+    {"id": "bahnhofkb", "name": "Bahnhof Kanchanaburi", "lat": 14.0342, "lng": 99.5256, "typ": "programm", "icon": "🚂"},
+    {"id": "erawan", "name": "Erawan-Wasserfälle", "lat": 14.3683, "lng": 99.1443, "typ": "programm", "icon": "💦"},
+    {"id": "thamkrasae", "name": "Tham Krasae (Viadukt)", "lat": 14.1001, "lng": 99.1695, "typ": "programm", "icon": "🛤️"},
+    {"id": "namtok", "name": "Bahnhof Nam Tok + Sai Yok Noi", "lat": 14.2321, "lng": 99.0679, "typ": "programm", "icon": "🚉"},
+    {"id": "hellfire", "name": "Hellfire Pass (Gedenkstätte)", "lat": 14.3535, "lng": 98.9583, "typ": "programm", "icon": "🕯️"},
+    {"id": "tamsuea", "name": "Wat Tham Suea (Sonnenuntergang)", "lat": 13.9540, "lng": 99.6051, "typ": "programm", "icon": "🛕"},
+    {"id": "amphawa", "name": "Amphawa (Option Fr 18.)", "lat": 13.4249, "lng": 99.9555, "typ": "programm", "icon": "🛶"},
+    {"id": "bkk", "name": "Flughafen Suvarnabhumi", "lat": 13.6819, "lng": 100.7486, "typ": "stopp"}
+  ],
+  "tage": [
+    {
+      "datum": "2026-12-11", "titel": "Rollertour Sam Roi Yot", "nacht": "Hua Hin (schon gebucht)", "wo": "huahin",
+      "chips": ["🛵 Roller", "ca. 2 × 1¼ Std. Fahrt", "☀️ Lichtstrahl 10:30–11:30"],
+      "plan": [
+        ["07:30", "Start in Hua Hin, Richtung Süden nach Bang Pu (ca. 70 km)"],
+        ["08:45", "Bang Pu: mit dem Boot zur Laem-Sala-Bucht oder zu Fuß über die Landzunge"],
+        ["09:30", "Aufstieg zur Höhle, ca. 430 m steiler Pfad (30–45 Min.)"],
+        ["10:30", "Phraya Nakhon Cave: der Lichtstrahl fällt auf den Pavillon"],
+        ["12:30", "Mittagessen in Bang Pu"],
+        ["14:00", "Bueng Bua Boardwalk, Holzsteg durch den Lotus-Sumpf, kleine Bootsfahrt"],
+        ["16:30", "Rückfahrt – vor Sonnenuntergang (ca. 17:50) in Hua Hin sein"]
+      ],
+      "hinweise": [["👟", "Feste Schuhe, viel Wasser. Der Pfad zur Höhle ist steil und glatt."], ["💵", "Nationalpark-Eintritt und Boot bar bezahlen."]],
+      "pins": ["phrayanakhon", "bangpu", "buengbua"],
+      "quellen": [["Thairath: Lichtstrahl & Öffnungszeiten", "https://en.thairath.co.th/lifestyle/travel/2924474"]]
+    },
+    {
+      "datum": "2026-12-12", "titel": "Mietwagen & ab an den Strand", "nacht": "Prachuap (2 Nächte)", "wo": "aomanao",
+      "chips": ["🚗 Mietwagen ab heute", "ca. 1,5 Std. / 90 km"],
+      "plan": [
+        ["11:00", "Auschecken in Hua Hin, Mietwagen abholen"],
+        ["12:30", "Fahrt nach Prachuap Khiri Khan"],
+        ["14:30", "Einchecken, dann an den Strand Ao Manao"],
+        ["17:15", "Khao Chong Krachok: ca. 400 Stufen, Affen, Blick über die Bucht zum Sonnenuntergang"],
+        ["19:00", "Nachtmarkt an der Uferpromenade, Seafood"]
+      ],
+      "hinweise": [["🛂", "Ao Manao liegt auf dem Gelände der Luftwaffe (Wing 5): Pass am Tor dabeihaben."], ["🐒", "Bei den Affen nichts Essbares offen tragen, Sonnenbrille festhalten."]],
+      "pins": ["aomanao", "chongkrachok"],
+      "quellen": []
+    },
+    {
+      "datum": "2026-12-13", "titel": "Khao Lom Muak + Strandtag", "nacht": "Prachuap", "wo": "aomanao",
+      "chips": ["⛰️ Gipfel über dem Meer", "Registrierung 6–10 Uhr"],
+      "plan": [
+        ["05:45", "Los zum Startpunkt bei Ao Manao (ca. 10 Min.)"],
+        ["06:00", "Registrierung öffnet – früh da sein, es ist Feiertags-Wochenende"],
+        ["06:15", "Aufstieg mit Seilpassagen, oben 360°-Blick über die Buchten"],
+        ["09:30", "Frühstück, danach Strandtag in Ao Manao"],
+        ["abends", "Essen am Meer, früh schlafen"]
+      ],
+      "hinweise": [["👟", "Nur mit Turnschuhen. Handschuhe gibt es vor Ort."], ["📅", "Geöffnet nur an langen Wochenenden – diesmal 10.–13.12. (vom 5.–7.12. verlegt)."]],
+      "pins": ["lommuak", "aomanao"],
+      "quellen": [["Wing 5 (offiziell)", "https://wing5.rtaf.mi.th/phichity-dekhaa"]]
+    },
+    {
+      "datum": "2026-12-14", "titel": "Weiter nach Kaeng Krachan", "nacht": "Kaeng Krachan (1 Nacht)", "wo": "kkhq",
+      "chips": ["🚗 ca. 3 Std.", "🌲 größter Nationalpark Thailands"],
+      "plan": [
+        ["vorm.", "Ausschlafen, letzter Strand-Vormittag"],
+        ["13:00", "Abfahrt nach Kaeng Krachan"],
+        ["16:00", "Einchecken nahe Parkeingang"],
+        ["17:30", "Sonnenuntergang am Stausee / Damm"],
+        ["abends", "Jeep für morgen anmelden lassen, früh schlafen"]
+      ],
+      "hinweise": [["☎️", "Jeep-Anmeldung über das Hotel oder den Park (091-050 4461 / 032-772 311). Es gibt eine Tagesobergrenze."]],
+      "optionen": [{"titel": "Falls ohne Kaeng Krachan", "text": "Direkt nach Kanchanaburi (ca. 5 Std.), unterwegs Phetchaburi: Hügelpalast Phra Nakhon Khiri und Höhle Khao Luang. Dann eine Nacht mehr in Kanchanaburi."}],
+      "pins": ["kkhq"],
+      "quellen": []
+    },
+    {
+      "datum": "2026-12-15", "titel": "Nebelmeer, dann River Kwai", "nacht": "Kanchanaburi (4 Nächte)", "wo": "bruecke",
+      "chips": ["🌫️ Sonnenaufgang 1.207 m", "🚙 Jeep 5:30–7:30 rauf", "🚗 dann ca. 3,5 Std."],
+      "plan": [
+        ["04:15", "Abfahrt mit dem eigenen Auto zum Camp Ban Krang (ca. 1 Std.)"],
+        ["05:30", "Mit dem Allrad-Jeep hoch zum Panoen Thung (ca. 1 Std.)"],
+        ["06:30", "Nebelmeer, Gibbons rufen, mit Glück Nashornvögel"],
+        ["09:00", "Runterfahrt (Fenster 9–10 Uhr), zurück zum Auto"],
+        ["11:00", "Fahrt nach Kanchanaburi"],
+        ["15:00", "Einchecken, Pool"],
+        ["17:00", "Brücke am River Kwai, Abendessen am Fluss"]
+      ],
+      "hinweise": [["🧥", "Oben ist es morgens kühl – Jacke mitnehmen."], ["🚫", "Mit normalem Auto nur bis Ban Krang, danach nur Allrad."]],
+      "pins": ["bankrang", "panoenthung", "bruecke"],
+      "quellen": [["Nation: Zeitfenster 2026/27", "https://www.nationthailand.com/news/40072995"], ["Bangkokbiznews", "https://www.bangkokbiznews.com/news/news-update/1258816"]]
+    },
+    {
+      "datum": "2026-12-16", "titel": "Erawan-Wasserfälle", "nacht": "Kanchanaburi", "wo": "erawan",
+      "chips": ["💦 7 Stufen, baden", "🚗 ca. 1¼ Std.", "300 THB"],
+      "plan": [
+        ["07:00", "Abfahrt"],
+        ["08:00", "Öffnung – als Erste oben sein, bevor die Busse kommen"],
+        ["08:15", "Hoch bis zur 7. Stufe (ca. 2 km, steil zum Schluss)"],
+        ["10:00", "Baden in den türkisen Becken (die Fische knabbern an den Füßen)"],
+        ["13:00", "Zurück, Nachmittag am Pool"]
+      ],
+      "hinweise": [["🩱", "Badesachen und Wasserschuhe. Ab Stufe 2 kein Essen erlaubt."]],
+      "pins": ["erawan"],
+      "quellen": [["12go: Erawan", "https://12go.asia/en/thailand/erawan-np"]]
+    },
+    {
+      "datum": "2026-12-17", "titel": "Death Railway", "nacht": "Kanchanaburi", "wo": "namtok",
+      "chips": ["🚂 ca. 2 Std. Zug je Richtung", "🛤️ Brücke + Viadukt"],
+      "plan": [
+        ["09:45", "Auto am Bahnhof Kanchanaburi parken"],
+        ["10:20", "Zug 257 Richtung Nam Tok – über die Brücke und das Holz-Viadukt bei Tham Krasae"],
+        ["12:05", "Ankunft Nam Tok, Mittagessen"],
+        ["13:00", "Sai-Yok-Noi-Wasserfall (nahe dem Bahnhof)"],
+        ["15:30", "Zug zurück nach Kanchanaburi"],
+        ["17:30", "Ankunft, Abendessen"]
+      ],
+      "hinweise": [["⏱️", "Die Zeiten weichen je nach Quelle ab – am Bahnhof prüfen. Züge sind oft verspätet."]],
+      "optionen": [{"titel": "Mit dem Auto statt Zug", "text": "Hellfire Pass (Gedenkstätte, eindrücklich), dann Tham Krasae: zu Fuß über das Viadukt, wenn kein Zug kommt."}],
+      "pins": ["bahnhofkb", "thamkrasae", "namtok"],
+      "quellen": [["Thai Train Guide", "https://thaitrainguide.com/?p=5431"], ["Thailandee: Fahrplan", "https://www.thailandee.com/en/transportation-thailand/train/trains-from-kanchanaburi-to-nam-tok"]]
+    },
+    {
+      "datum": "2026-12-18", "titel": "Ruhetag", "nacht": "Kanchanaburi", "wo": "bruecke",
+      "chips": ["🏊 Pool", "💆 Thai-Massage"],
+      "plan": [
+        ["vorm.", "Ausschlafen, Pool"],
+        ["mittags", "Optional: Kriegsfriedhof Don Rak und Thailand-Burma Railway Centre (Museum)"],
+        ["nachm.", "Thai-Massage"],
+        ["17:00", "Wat Tham Suea (ca. 20 km): Tempel auf dem Hügel zum Sonnenuntergang"]
+      ],
+      "optionen": [
+        {"titel": "Option: Amphawa", "text": "Nach Amphawa (ca. 2,5 Std.): Freitagabend Schwimmender Markt und Glühwürmchen-Boot, Nacht im Homestay am Kanal. Samstag nur ca. 1,5 Std. zum Flughafen."},
+        {"titel": "Option: Floßhaus am Kwai Noi", "text": "Nacht auf einem Floß bei Sai Yok, z. B. River Kwai Jungle Rafts (einfach, ohne Strom) oder Float House River Kwai (gehoben). Samstag dann ca. 4 Std. zum Flughafen."}
+      ],
+      "pins": ["friedhof", "tamsuea", "amphawa"],
+      "quellen": []
+    },
+    {
+      "datum": "2026-12-19", "titel": "Ab nach Bangkok", "nacht": "✈️ Abflug 21:00 (Uwe)", "wo": "bkk",
+      "chips": ["🚗 ca. 3 Std.", "Rückgabe Suvarnabhumi"],
+      "plan": [
+        ["11:00", "Auschecken, Fahrt nach Suvarnabhumi (Bangkok-Verkehr einplanen)"],
+        ["14:30", "Ankunft spätestens hier, falls der Trat-Flug um 16:15 genommen wird"],
+        ["17:00", "Spätestens: Mietwagen zurückgeben"],
+        ["21:00", "Abflug nach Australien"]
+      ],
+      "hinweise": [["⛽", "Vor der Rückgabe volltanken (Tankstellen an der Autobahn kurz vor dem Flughafen)."]],
+      "pins": ["bkk"],
+      "quellen": []
+    }
+  ],
+  "unterkuenfte": {
+    "stand": "Preise laut Booking.com, Stand 09.12.2026, pro Zimmer und Nacht, Einzelbelegung. Wir brauchen 2 Zimmer. Budget: zusammen bis 80–100 € pro Nacht.",
+    "orte": [
+      {
+        "ort": "Prachuap / Ao Manao", "zeitraum": "Sa 12. – Mo 14.12. · 2 Nächte", "pin": [11.800, 99.800], "wunsch": "Strandnah, beide Nächte im selben Hotel",
+        "hotels": [
+          {"name": "Irak Resort Ao Manao", "bewertung": "9,1", "preis": 24, "info": "ca. 2 km bis Ao Manao, am nächsten dran", "link": "https://www.booking.com/hotel/th/irak-resort.de.html", "fav": true},
+          {"name": "Mountain&Sea Hotel", "bewertung": "9,0 (397)", "preis": 32, "info": "mit Frühstück, viele Bewertungen", "link": "https://www.booking.com/hotel/th/mountain-amp-sea-prachuap.de.html"},
+          {"name": "Pruksa Resort", "bewertung": "9,1", "preis": 24, "info": "ca. 2,8 km bis Ao Manao, kostenlos stornierbar", "link": "https://www.booking.com/hotel/th/eruue-nphrksaa-riis-rth.de.html"},
+          {"name": "Suk Thawee Resort Ao Manao", "bewertung": "9,0", "preis": 15, "info": "ca. 2,5 km, Frühstück, kostenlos stornierbar", "link": "https://www.booking.com/hotel/th/sukhthwiiriis-rth.de.html"},
+          {"name": "Wellington Hotel", "bewertung": "8,8", "preis": 37, "info": "Zimmer mit Balkon, kostenlos stornierbar", "link": "https://www.booking.com/hotel/th/wellington.de.html"}
+        ]
+      },
+      {
+        "ort": "Kaeng Krachan", "zeitraum": "Mo 14. – Di 15.12. · 1 Nacht", "pin": [12.875, 99.620], "wunsch": "Nah am Parkeingang (Start 4:15 Uhr)",
+        "hotels": [
+          {"name": "La Atta Kaeng Krachan", "bewertung": "9,7", "preis": 23, "info": "Zimmer mit Balkon, nur noch wenige frei", "link": "https://www.booking.com/hotel/th/la-atta.de.html", "fav": true},
+          {"name": "Kanyapa Resort", "bewertung": "8,5 (66)", "preis": 16, "info": "kostenlos stornierbar", "link": "https://www.booking.com/hotel/th/kanyapa-resort-kanyphaa-aekngkracchaan.de.html"},
+          {"name": "Baan LungYod Resort", "bewertung": "8,7", "preis": 41, "info": "mit Frühstück (das wir verpassen)", "link": "https://www.booking.com/hotel/th/baan-lungyod-resort.de.html"},
+          {"name": "Kaengkrachan Boathouse Paradise", "bewertung": "7,6", "preis": 60, "info": "direkt am Stausee", "link": "https://www.booking.com/hotel/th/kaengkrachan-boathouse-paradise-resort.de.html"}
+        ],
+        "hinweis": "Baan Maka Nature Lodge (9,1) wäre ideal, ist am 14.12. auf Booking aber nicht verfügbar."
+      },
+      {
+        "ort": "Kanchanaburi", "zeitraum": "Di 15. – Sa 19.12. · 4 Nächte", "pin": [14.035, 99.515], "wunsch": "Pool, zentral, gern am Fluss",
+        "hotels": [
+          {"name": "The RiverKwai Bridge Resort 2", "bewertung": "9,1", "preis": 39, "info": "Zweibettzimmer, nahe der Brücke, nur noch wenige frei", "link": "https://www.booking.com/hotel/th/the-riverkwai-bridge-resort-2.de.html", "fav": true},
+          {"name": "Thai Garden Resort", "bewertung": "8,8 (430)", "preis": 24, "info": "Bungalow im Garten, sehr günstig", "link": "https://www.booking.com/hotel/th/thai-garden-resort-kanchanaburi.de.html"},
+          {"name": "Jim Guesthouse", "bewertung": "8,6 (346)", "preis": 38, "info": "mit Frühstück, kostenlos stornierbar", "link": "https://www.booking.com/hotel/th/jim-guest-house.de.html"},
+          {"name": "Kanchanaburi City Hotel", "bewertung": "8,6 (1.317)", "preis": 39, "info": "zentral, nicht am Fluss", "link": "https://www.booking.com/hotel/th/kanchanaburi-city.de.html"},
+          {"name": "The Bridge Residence", "bewertung": "8,6 (1.329)", "preis": 52, "info": "an der Brücke, Frühstück – etwas über Budget", "link": "https://www.booking.com/hotel/th/the-bridge-residence-kanchanaburi-city1.de.html"}
+        ]
+      }
+    ]
+  },
+  "mietwagen": {
+    "status": "Noch offen – Einwegmiete Hua Hin → Suvarnabhumi ist schwer zu finden.",
+    "punkte": [
+      "Abholung Sa 12.12. ca. 11 Uhr in Hua Hin, Rückgabe Sa 19.12. bis ca. 17 Uhr am Flughafen Suvarnabhumi (7 Tage).",
+      "DiscoverCars (09.12.): für diese Strecke keine Angebote, weder ab Flughafen Hua Hin noch ab Stadt.",
+      "Hertz: Einweg-Rückgabe überall in Thailand möglich, ab 5 Miettagen ohne Einweggebühr – direkt anfragen.",
+      "Weitere Anbieter in Hua Hin: Thai Rent a Car, Avis/Budget, Sixt, Chic Car Rent, Drive Car Rental – Einweg direkt am Telefon oder per Mail anfragen.",
+      "Vollkasko ohne Selbstbeteiligung nehmen. Ein normaler Pkw reicht – zum Panoen Thung fahren wir mit dem Jeep des Parks."
+    ],
+    "links": [["Hertz Suvarnabhumi (Einweg-Regeln)", "https://www.hertz.com/us/en/location/thailand/bangkok/bkkt50"], ["DiscoverCars Hua Hin", "https://www.discovercars.com/thailand/hua-hin/hua-hin-airport-hhq"], ["Booking.com Mietwagen", "https://www.booking.com/cars/index.de.html"]]
+  },
+  "fluege": [
+    ["Uwe", "Sa 19.12., 21:00 ab Suvarnabhumi (BKK) nach Australien"],
+    ["Freund – Variante Trat", "Bangkok Airways, nur ab Suvarnabhumi, Flug ca. 1 Std. Letzter Flug laut Flugplan-Portalen PG 307 um ca. 16:15 (an ca. 17:15). Zeit bei Bangkok Airways prüfen."],
+    ["Freund – Alternativen", "In Bangkok bleiben und So 20.12. morgens fliegen, oder Bus ab Busbahnhof Ekkamai nach Trat."]
+  ],
+  "fluegeQuellen": [["Bangkok Airways: Trat", "https://www.bangkokair.com/eng/flightdeals/view/trat"], ["flightsfrom: BKK–TDX", "https://www.flightsfrom.com/BKK-TDX"]],
+  "infos": [
+    ["🌅", "Sonne", "Aufgang ca. 6:30, Untergang ca. 17:50 – im Dunkeln nicht mehr Roller fahren."],
+    ["🚗", "Linksverkehr", "Autobahnen nach Bangkok teils mit Maut (bar oder Easy Pass am Schalter)."],
+    ["💵", "Bargeld", "Nationalparks, Boote, Jeeps und Märkte meist nur bar. Eintritt für Ausländer höher als für Thais."],
+    ["👕", "Tempel", "Schultern und Knie bedeckt, Schuhe aus."],
+    ["🦟", "Mücken", "Abends Mückenschutz, besonders an Sumpf und Fluss."],
+    ["📱", "Grab", "In Kanchanaburi und Prachuap gibt es Grab-Taxis, in den Parks nicht."]
+  ],
+  "versionen": [
+    {"nr": "1.0", "datum": "09.12.2026", "neu": ["Erste Version: Tagesplan, Unterkünfte mit Preisen, Karte, Mietwagen- und Fluginfos"]}
+  ]
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
+  integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+const DATA = JSON.parse(document.getElementById('trip-data').textContent);
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link = ([t, l]) => `<a href="${esc(l)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const day = d => new Date(d + 'T12:00:00');
+const fmtDay = d => day(d).toLocaleDateString('de-DE', {weekday: 'short', day: 'numeric', month: 'numeric'});
+const ORT = Object.fromEntries(DATA.orte.map(o => [o.id, o]));
+const isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document;
+function routeUrl(o){
+  if (o.query) return isApple ? `https://maps.apple.com/?q=${encodeURIComponent(o.query)}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.query)}`;
+  return isApple ? `https://maps.apple.com/?daddr=${o.lat},${o.lng}&dirflg=d` : `https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}&travelmode=driving`;
+}
+
+// Kopf + Übersicht
+$('#titel').textContent = DATA.trip.titel;
+$('#untertitel').textContent = DATA.trip.untertitel;
+const U = DATA.uebersicht;
+const today = new Date(); today.setHours(12, 0, 0, 0);
+const isoToday = today.toISOString().slice(0, 10);
+{
+  const tage = Math.round((day(DATA.trip.from) - today) / 864e5);
+  const ende = Math.round((day(DATA.trip.to) - today) / 864e5);
+  $('#countdown').textContent = tage > 1 ? `⏳ Noch ${tage} Tage bis zum Start` : tage === 1 ? '⏳ Morgen geht’s los!' : ende >= 0 ? '🌴 Wir sind unterwegs!' : '';
+}
+$('#einleitung').textContent = U.einleitung;
+$('#anstehend').innerHTML = U.anstehend.map(([done, t, eilig]) =>
+  `<li class="${done ? 'done' : eilig ? 'eilig' : ''}"><span>${done ? '✅' : '⬜'}</span><span>${esc(t)}</span></li>`).join('');
+$('#entscheiden').innerHTML = U.entscheiden.map((e, i) => `<div class="card">
+  <h3>${esc(e.frage)}</h3>
+  <ul style="margin:6px 0 0;padding-left:20px;font-size:15px">${e.optionen.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+  <div class="actions"><button class="btn primary" data-ask="${i}">Als Frage kopieren</button>
+  ${e.tag ? `<button class="btn" data-day="${esc(e.tag)}">Zum Tag</button>` : ''}${e.tab ? `<button class="btn" data-go="${esc(e.tab)}">Ansehen</button>` : ''}</div>
+</div>`).join('');
+const UK = DATA.unterkuenfte;
+const favSumme = UK.orte.reduce((s, o) => {
+  const f = o.hotels.find(h => h.fav); const n = Number(o.zeitraum.match(/(\d+) Nächte?|(\d+) Nacht/).slice(1).find(Boolean));
+  return s + (f ? f.preis * n * 2 : 0);
+}, 0);
+$('#tiles').innerHTML = [
+  ['tage', '📅', 'Tagesplan', `${DATA.tage.length} Tage, Uhrzeiten und Optionen`],
+  ['unterkunft', '🏨', 'Unterkunft', `3 Orte · Favoriten zusammen ca. ${favSumme} €`],
+  ['karte', '🗺️', 'Karte', 'Alle Stationen mit Route'],
+  ['infos', '🚗', 'Mietwagen & Flüge', DATA.mietwagen.status]
+].map(([tab, ico, t, d]) => `<button class="tile" data-go="${tab}"><span class="ico">${ico}</span><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join('');
+const V = DATA.versionen;
+$('#neu').innerHTML = `<h3>Neu in Version ${esc(V[0].nr)}</h3><ul style="margin:6px 0 0;padding-left:20px">${V[0].neu.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
+  (V.length > 1 ? `<details><summary>Frühere Versionen</summary>${V.slice(1).map(v => `<p class="note"><b>${esc(v.nr)}</b> · ${esc(v.datum)}: ${v.neu.map(esc).join(' · ')}</p>`).join('')}</details>` : '');
+$('#version').textContent = `Version ${V[0].nr} · Stand ${V[0].datum}`;
+
+// Tage
+$('#tag-jump').innerHTML = DATA.tage.map(t => `<button class="chip" data-day="${t.datum}">${esc(fmtDay(t.datum))}</button>`).join('');
+$('#tage').innerHTML = DATA.tage.map(t => `<article class="card day${t.datum === isoToday ? ' today' : ''}" id="d-${t.datum}">
+  <span class="date">${esc(day(t.datum).toLocaleDateString('de-DE', {weekday: 'long', day: 'numeric', month: 'long'}))}</span>
+  <h3>${esc(t.titel)}</h3>
+  <div class="note">🛏️ ${esc(t.nacht)}</div>
+  <div class="meta">${t.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+  <div class="wx" id="wx-${t.datum}"></div>
+  <ol class="plan">${t.plan.map(([z, x]) => `<li><b>${esc(z)}</b><span>${esc(x)}</span></li>`).join('')}</ol>
+  ${(t.hinweise || []).map(([i, x]) => `<div class="hint"><i>${i}</i><span>${esc(x)}</span></div>`).join('')}
+  ${(t.optionen || []).map(o => `<div class="opt"><b>${esc(o.titel)}</b>${esc(o.text)}</div>`).join('')}
+  ${t.quellen.length ? `<div class="src">Quellen: ${t.quellen.map(link).join(' · ')}</div>` : ''}
+  <div class="actions">${t.pins.map(p => ORT[p]).filter(Boolean).slice(0, 2).map(o => `<a class="btn" href="${routeUrl(o)}" target="_blank" rel="noopener">📍 ${esc(o.name.replace(/ \(.*\)/, ''))}</a>`).join('')}
+    <button class="btn" data-map="${esc(t.pins[0])}">Auf Karte</button></div>
+</article>`).join('');
+
+// Wetter: Open-Meteo-Vorhersage (ohne Schlüssel), sobald die Tage höchstens 15 Tage entfernt sind
+const wxIcon = c => c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 82 ? '🌦️' : '⛈️';
+(async () => {
+  const bis = new Date(today.getTime() + 15 * 864e5).toISOString().slice(0, 10);
+  const tage = DATA.tage.filter(t => t.datum >= isoToday && t.datum <= bis && ORT[t.wo] && ORT[t.wo].lat);
+  if (!tage.length) return;
+  const lat = tage.map(t => ORT[t.wo].lat).join(','), lng = tage.map(t => ORT[t.wo].lng).join(',');
+  const von = tage[0].datum, zu = tage[tage.length - 1].datum;
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FBangkok&start_date=${von}&end_date=${zu}`);
+    if (!r.ok) return;
+    let d = await r.json(); if (!Array.isArray(d)) d = [d];
+    tage.forEach((t, i) => {
+      const x = d[i].daily, k = x.time.indexOf(t.datum);
+      if (k < 0) return;
+      $('#wx-' + t.datum).textContent = `${wxIcon(x.weather_code[k])} ${Math.round(x.temperature_2m_min[k])}–${Math.round(x.temperature_2m_max[k])} °C · Regen ${x.precipitation_probability_max[k] ?? '–'} % (Vorhersage Open-Meteo)`;
+    });
+  } catch (e) {}
+})();
+
+// Unterkünfte
+$('#u-stand').textContent = UK.stand;
+$('#unterkuenfte').innerHTML = UK.orte.map((o, i) => `<div class="card" id="ort-${i}">
+  <h3>${esc(o.ort)}</h3>
+  <div class="note">${esc(o.zeitraum)} · Wunsch: ${esc(o.wunsch)}</div>
+  <div style="margin-top:8px">${o.hotels.map(h => `<div class="hotel${h.fav ? ' fav' : ''}">
+    <div class="top"><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.name)}</a>${h.fav ? '<span class="badge">Favorit</span>' : ''}
+      <span style="flex:1"></span><span class="price">ca. ${h.preis} €</span></div>
+    <div class="info">★ ${esc(h.bewertung)} · ${esc(h.info)}</div>
+  </div>`).join('')}</div>
+  ${o.hinweis ? `<p class="note">${esc(o.hinweis)}</p>` : ''}
+  <div class="actions"><button class="btn primary" data-hpoll="${i}">Als Umfrage kopieren</button><button class="btn" data-map="hotel-${i}">Auf Karte</button></div>
+</div>`).join('');
+
+// Infos
+const M = DATA.mietwagen;
+$('#mietwagen').innerHTML = `<p style="margin:0 0 6px"><b>${esc(M.status)}</b></p><ul style="margin:0;padding-left:20px;font-size:15px">${M.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+  <div class="src">Links: ${M.links.map(link).join(' · ')}</div>`;
+$('#fluege').innerHTML = `<table>${DATA.fluege.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
+  <div class="src">Quellen: ${DATA.fluegeQuellen.map(link).join(' · ')}</div>`;
+$('#infos').innerHTML = DATA.infos.map(([i, t, x]) => `<div class="hint"><i>${i}</i><span><b>${esc(t)}:</b> ${esc(x)}</span></div>`).join('');
+
+// Kopieren für WhatsApp
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800); }
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); toast('Kopiert – jetzt in WhatsApp einfügen'); }
+  catch { prompt('Zum Kopieren markieren:', text); }
+}
+$$('[data-ask]').forEach(b => b.addEventListener('click', () => {
+  const e = U.entscheiden[b.dataset.ask];
+  copyText(`${e.frage}\n` + e.optionen.map((o, i) => `${i + 1}) ${o}`).join('\n'));
+}));
+$$('[data-hpoll]').forEach(b => b.addEventListener('click', () => {
+  const o = UK.orte[b.dataset.hpoll];
+  copyText(`Hotel ${o.ort} (${o.zeitraum}) – welches?\n` + o.hotels.map(h => `• ${h.name} – ca. ${h.preis} €/Nacht, ★ ${h.bewertung}`).join('\n'));
+}));
+
+// Tabs (Tab steht in der Adresse, z. B. #karte)
+const TABS = ['uebersicht', 'tage', 'unterkunft', 'karte', 'infos'];
+function show(tab){
+  if (!TABS.includes(tab)) tab = 'uebersicht';
+  document.body.dataset.tab = tab;
+  $$('section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + tab));
+  $$('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  window.scrollTo(0, 0);
+  if (tab === 'karte') initMap();
+}
+const tabFromHash = () => location.hash.slice(1);
+function go(tab){
+  if (tabFromHash() !== tab) { try { location.hash = tab; } catch (e) {} }
+  if (!document.querySelector('#tab-' + tab + '.active')) show(tab);
+}
+window.addEventListener('hashchange', () => show(tabFromHash()));
+$$('nav button, [data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.tab || b.dataset.go)));
+$$('[data-day]').forEach(b => b.addEventListener('click', () => {
+  go('tage');
+  setTimeout(() => document.getElementById('d-' + b.dataset.day).scrollIntoView({behavior: 'smooth'}), 60);
+}));
+
+// Karte
+let map, markers = {}, mapLayers = {}, markerLayer = {};
+function initMap(){
+  if (typeof L === 'undefined') { $('#map').innerHTML = '<p class="note" style="padding:16px">Karte konnte nicht geladen werden.</p>'; return; }
+  if (map) { setTimeout(() => map.invalidateSize(), 50); return; }
+  map = L.map('map', {scrollWheelZoom: false}).setView([13.2, 99.8], 7);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '© OpenStreetMap-Mitwirkende'}).addTo(map);
+  const bounds = [];
+  // Route: Stationen in Reihenfolge
+  const route = ['huahin', 'aomanao', 'kkhq', 'bruecke', 'bkk'].map(id => [ORT[id].lat, ORT[id].lng]);
+  const routeLayer = L.layerGroup([L.polyline(route, {color: '#0f6b6b', weight: 3, dashArray: '6 6'})]);
+  ['huahin', 'bkk'].forEach(id => {
+    markers[id] = L.marker([ORT[id].lat, ORT[id].lng], {title: ORT[id].name}).bindPopup(`<b>${esc(ORT[id].name)}</b>`).addTo(routeLayer);
+    markerLayer[id] = 'route';
+  });
+  mapLayers.route = {titel: '🚗 Route', layer: routeLayer};
+  const hotelLayer = L.layerGroup();
+  UK.orte.forEach((o, i) => {
+    L.circle(o.pin, {radius: 2500, color: '#0f6b6b', weight: 1, fillOpacity: .12, interactive: false}).addTo(hotelLayer);
+    const pin = L.divIcon({className: 'num-pin', html: '🛏', iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -12]});
+    const f = o.hotels.find(h => h.fav);
+    markers['hotel-' + i] = L.marker(o.pin, {icon: pin, title: o.ort}).addTo(hotelLayer)
+      .bindPopup(`<b>${esc(o.ort)}</b><br>${esc(o.zeitraum)}${f ? '<br>Favorit: ' + esc(f.name) : ''}`);
+    markerLayer['hotel-' + i] = 'hotels'; bounds.push(o.pin);
+  });
+  mapLayers.hotels = {titel: '🏨 Unterkünfte', layer: hotelLayer};
+  const progLayer = L.layerGroup();
+  DATA.orte.filter(o => o.typ === 'programm' && o.lat).forEach(o => {
+    const pin = L.divIcon({className: 'prog-pin', html: o.icon, iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -12]});
+    const tag = DATA.tage.find(t => t.pins.includes(o.id));
+    markers[o.id] = L.marker([o.lat, o.lng], {icon: pin, title: o.name}).addTo(progLayer)
+      .bindPopup(`<b>${esc(o.name)}</b>${tag ? '<br>' + esc(fmtDay(tag.datum)) + ': ' + esc(tag.titel) : ''}<br><a href="${routeUrl(o)}" target="_blank" rel="noopener">Route</a>`);
+    markerLayer[o.id] = 'programm'; bounds.push([o.lat, o.lng]);
+  });
+  mapLayers.programm = {titel: '📍 Programm', layer: progLayer};
+  $('#map-filter').innerHTML = Object.entries(mapLayers).map(([id, l]) => `<button class="chip" data-layer="${id}">${esc(l.titel)}</button>`).join('');
+  $$('[data-layer]').forEach(b => b.addEventListener('click', () => setLayer(b.dataset.layer, !map.hasLayer(mapLayers[b.dataset.layer].layer))));
+  Object.keys(mapLayers).forEach(id => setLayer(id, true));
+  map.fitBounds(bounds, {padding: [30, 30]});
+}
+function setLayer(id, on){
+  const l = mapLayers[id].layer;
+  if (on) map.addLayer(l); else map.removeLayer(l);
+  document.querySelector(`[data-layer="${id}"]`).setAttribute('aria-pressed', on);
+}
+$$('[data-map]').forEach(b => b.addEventListener('click', () => {
+  go('karte');
+  setTimeout(() => {
+    const id = b.dataset.map, m = markers[id];
+    if (!m) return;
+    setLayer(markerLayer[id], true);
+    map.setView(m.getLatLng(), 12); m.openPopup();
+  }, 150);
+}));
+show(tabFromHash());
+</script>
+</body>
+</html>
