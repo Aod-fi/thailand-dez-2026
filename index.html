@@ -48,6 +48,7 @@ h2{font-size:19px;margin:22px 0 8px}
 .tile b{display:block;font-size:16px;margin:4px 0 2px}
 .tile span{color:var(--muted);font-size:13.5px;line-height:1.35;display:block}
 .tile .ico{font-size:24px}
+a.tile{text-decoration:none;display:block}
 .todo{list-style:none;padding:0;margin:0}
 .todo li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
 .todo li:last-child{border-bottom:0}
@@ -172,22 +173,22 @@ nav button.active{color:var(--accent);font-weight:600}
 {
   "trip": {
     "titel": "Thailand Roadtrip",
-    "untertitel": "Hua Hin → Prachuap → Kaeng Krachan → Kanchanaburi → Bangkok · 11.–19.12.2026",
+    "untertitel": "Hua Hin → Prachuap → Phetchaburi → Kanchanaburi → Bangkok · 11.–19.12.2026",
     "from": "2026-12-11",
     "to": "2026-12-19"
   },
   "uebersicht": {
-    "einleitung": "Neun Tage vom Golf von Thailand bis an den River Kwai: Höhle mit Lichtstrahl, Bergtour über dem Meer, Nebelmeer im Dschungel, Wasserfälle und die Death Railway. Ab Samstag mit Mietwagen, Rückgabe am Flughafen Suvarnabhumi. Alles hier ist ein Vorschlag – was offen ist, steht unten unter „Noch zu entscheiden“.",
+    "einleitung": "Neun Tage vom Golf von Thailand bis an den River Kwai: Höhle mit Lichtstrahl, Bergtour über dem Meer, Hügelpalast in Phetchaburi, Wasserfälle und die Death Railway. Ab Samstag mit Mietwagen, Rückgabe am Flughafen Suvarnabhumi. Alles hier ist ein Vorschlag – was offen ist, steht unten unter „Noch zu entscheiden“.",
     "anstehend": [
-      [true, "Route festgelegt – mit Kaeng Krachan (ohne Zelt)", false],
+      [true, "Route festgelegt – ohne Kaeng Krachan: Mo 14. direkt über Phetchaburi nach Kanchanaburi", false],
       [true, "Mietwagen gebucht über Booking.com (12.12. 11:00 – 19.12. 15:00, 247 €)", false],
       [false, "Hotel Prachuap buchen – langes Wochenende, wird knapp", true],
-      [false, "Hotels Kaeng Krachan und Kanchanaburi buchen", true],
-      [false, "Mo 14.: Jeep für Panoen Thung anmelden (Hotel oder Park anrufen)", false],
-      [false, "Freund: Sa 19. in Bangkok bleiben oder nach Trat fliegen?", false]
+      [false, "Hotel Kanchanaburi buchen (5 Nächte, Mo 14. – Sa 19.)", true],
+      [false, "Sa 12.: Khao Lom Muak (So 13.) und Hotel Prachuap entscheiden – Wetter prüfen", false],
+      [false, "Michi: Flug BKK–Trat am 19.12. und Hotel auf Koh Chang buchen (eigene Seite)", false]
     ],
     "entscheiden": [
-      {"frage": "Kaeng Krachan mit Nebelmeer (Mo/Di) – machen wir das?", "optionen": ["Ja, mit Jeep zum Panoen Thung (4:30 Uhr aufstehen)", "Nein, über Phetchaburi direkt nach Kanchanaburi"], "tag": "2026-12-14"},
+      {"frage": "Khao Lom Muak am So 13.12. – wandern wir?", "optionen": ["Ja, Start 6 Uhr (nur bei trockenem Wetter erlaubt)", "Nein, Strandtag in Ao Manao"], "tag": "2026-12-13"},
       {"frage": "Freitag 18.12. – was machen wir?", "optionen": ["Ruhetag in Kanchanaburi (Plan)", "Amphawa: Abendmarkt + Glühwürmchen", "Floßhaus am River Kwai Noi"], "tag": "2026-12-18"},
       {"frage": "Welche Hotels nehmen wir?", "optionen": ["Favoriten (gelb markiert)", "Andere – siehe Tab Unterkunft"], "tab": "unterkunft"}
     ]
@@ -200,9 +201,7 @@ nav button.active{color:var(--accent);font-weight:600}
     {"id": "aomanao", "name": "Ao Manao (Strand)", "lat": 11.7749, "lng": 99.8050, "typ": "programm", "icon": "🏖️"},
     {"id": "lommuak", "name": "Khao Lom Muak", "lat": 11.7853, "lng": 99.8167, "typ": "programm", "icon": "⛰️"},
     {"id": "chongkrachok", "name": "Khao Chong Krachok (Affen-Tempel)", "lat": 11.8155, "lng": 99.7982, "typ": "programm", "icon": "🐒"},
-    {"id": "kkhq", "name": "Kaeng Krachan Parkzentrale", "lat": 12.8849, "lng": 99.6332, "typ": "programm", "icon": "🌲"},
-    {"id": "bankrang", "name": "Ban Krang (Jeep-Start)", "lat": 12.7993, "lng": 99.4543, "typ": "programm", "icon": "🚙"},
-    {"id": "panoenthung", "name": "Panoen Thung (Nebelmeer)", "lat": 12.8669, "lng": 99.3715, "typ": "programm", "icon": "🌫️"},
+    {"id": "phetchaburi", "name": "Phetchaburi (Phra Nakhon Khiri, Khao Luang)", "lat": 13.1580, "lng": 99.9460, "typ": "programm", "icon": "🏯"},
     {"id": "bruecke", "name": "Brücke am River Kwai", "lat": 14.0404, "lng": 99.5035, "typ": "programm", "icon": "🌉"},
     {"id": "friedhof", "name": "Kriegsfriedhof Don Rak", "lat": 14.0313, "lng": 99.5256, "typ": "programm", "icon": "🕊️"},
     {"id": "bahnhofkb", "name": "Bahnhof Kanchanaburi", "lat": 14.0342, "lng": 99.5256, "typ": "programm", "icon": "🚂"},
@@ -260,35 +259,34 @@ nav button.active{color:var(--accent);font-weight:600}
       "quellen": [["Wing 5 (offiziell)", "https://wing5.rtaf.mi.th/phichity-dekhaa"]]
     },
     {
-      "datum": "2026-12-14", "titel": "Weiter nach Kaeng Krachan", "nacht": "Kaeng Krachan (1 Nacht)", "wo": "kkhq",
-      "chips": ["🚗 ca. 3 Std.", "🌲 größter Nationalpark Thailands"],
+      "datum": "2026-12-14", "titel": "Über Phetchaburi nach Kanchanaburi", "nacht": "Kanchanaburi (5 Nächte)", "wo": "bruecke",
+      "chips": ["🚗 ca. 5 Std. Fahrt mit Stopps", "🏯 Phetchaburi"],
       "plan": [
-        ["vorm.", "Ausschlafen, letzter Strand-Vormittag"],
-        ["13:00", "Abfahrt nach Kaeng Krachan"],
-        ["16:00", "Einchecken nahe Parkeingang"],
-        ["17:30", "Sonnenuntergang am Stausee / Damm"],
-        ["abends", "Jeep für morgen anmelden lassen, früh schlafen"]
+        ["09:00", "Auschecken in Prachuap, Fahrt Richtung Norden (ca. 2,5 Std. bis Phetchaburi)"],
+        ["12:00", "Phetchaburi: Hügelpalast Phra Nakhon Khiri (Seilbahn oder Treppe, Affen, Aussicht)"],
+        ["13:30", "Mittagessen in Phetchaburi"],
+        ["14:30", "Höhle Khao Luang (Tempelhöhle mit Lichtschächten)"],
+        ["16:00", "Weiterfahrt nach Kanchanaburi (ca. 2 Std.)"],
+        ["18:00", "Einchecken, Abendessen am Fluss"]
       ],
-      "hinweise": [["☎️", "Jeep-Anmeldung über das Hotel oder den Park (091-050 4461 / 032-772 311). Es gibt eine Tagesobergrenze."]],
-      "optionen": [{"titel": "Falls ohne Kaeng Krachan", "text": "Direkt nach Kanchanaburi (ca. 5 Std.), unterwegs Phetchaburi: Hügelpalast Phra Nakhon Khiri und Höhle Khao Luang. Dann eine Nacht mehr in Kanchanaburi."}],
-      "pins": ["kkhq"],
+      "hinweise": [["🕒", "Fahrzeit ohne Stopps ca. 4–4,5 Std. Wer früh ankommen will, lässt die Höhle weg."], ["👕", "Im Palast und in der Höhle Schultern und Knie bedecken."]],
+      "optionen": [{"titel": "Kürzer fahren", "text": "Nur Phra Nakhon Khiri besuchen und gegen 15:00 in Kanchanaburi sein (Pool)."}],
+      "pins": ["phetchaburi", "bruecke"],
       "quellen": []
     },
     {
-      "datum": "2026-12-15", "titel": "Nebelmeer, dann River Kwai", "nacht": "Kanchanaburi (4 Nächte)", "wo": "bruecke",
-      "chips": ["🌫️ Sonnenaufgang 1.207 m", "🚙 Jeep 5:30–7:30 rauf", "🚗 dann ca. 3,5 Std."],
+      "datum": "2026-12-15", "titel": "Kanchanaburi: Brücke, Friedhof, Museum", "nacht": "Kanchanaburi", "wo": "bruecke",
+      "chips": ["🌉 Brücke am Kwai", "🕊️ Gedenkorte", "🚶 zu Fuß möglich"],
       "plan": [
-        ["04:15", "Abfahrt mit dem eigenen Auto zum Camp Ban Krang (ca. 1 Std.)"],
-        ["05:30", "Mit dem Allrad-Jeep hoch zum Panoen Thung (ca. 1 Std.)"],
-        ["06:30", "Nebelmeer, Gibbons rufen, mit Glück Nashornvögel"],
-        ["09:00", "Runterfahrt (Fenster 9–10 Uhr), zurück zum Auto"],
-        ["11:00", "Fahrt nach Kanchanaburi"],
-        ["15:00", "Einchecken, Pool"],
-        ["17:00", "Brücke am River Kwai, Abendessen am Fluss"]
+        ["vorm.", "Ausschlafen, Frühstück am Fluss"],
+        ["10:00", "Kriegsfriedhof Don Rak und Thailand-Burma Railway Centre (Museum, ca. 1–1,5 Std.)"],
+        ["13:00", "Mittagessen, Pool"],
+        ["16:30", "Brücke am River Kwai zu Fuß überqueren"],
+        ["18:00", "Sonnenuntergang und Abendessen am Fluss"]
       ],
-      "hinweise": [["🧥", "Oben ist es morgens kühl – Jacke mitnehmen."], ["🚫", "Mit normalem Auto nur bis Ban Krang, danach nur Allrad."]],
-      "pins": ["bankrang", "panoenthung", "bruecke"],
-      "quellen": [["Nation: Zeitfenster 2026/27", "https://www.nationthailand.com/news/40072995"], ["Bangkokbiznews", "https://www.bangkokbiznews.com/news/news-update/1258816"]]
+      "hinweise": [["🌡️", "Mittags heiß – Gedenkorte lieber vormittags."]],
+      "pins": ["friedhof", "bruecke"],
+      "quellen": []
     },
     {
       "datum": "2026-12-16", "titel": "Erawan-Wasserfälle", "nacht": "Kanchanaburi", "wo": "erawan",
@@ -325,7 +323,7 @@ nav button.active{color:var(--accent);font-weight:600}
       "chips": ["🏊 Pool", "💆 Thai-Massage"],
       "plan": [
         ["vorm.", "Ausschlafen, Pool"],
-        ["mittags", "Optional: Kriegsfriedhof Don Rak und Thailand-Burma Railway Centre (Museum)"],
+        ["mittags", "Optional: Altstadt und Markt, Kaffee am Fluss"],
         ["nachm.", "Thai-Massage"],
         ["17:00", "Wat Tham Suea (ca. 20 km): Tempel auf dem Hügel zum Sonnenuntergang"]
       ],
@@ -333,7 +331,7 @@ nav button.active{color:var(--accent);font-weight:600}
         {"titel": "Option: Amphawa", "text": "Nach Amphawa (ca. 2,5 Std.): Freitagabend Schwimmender Markt und Glühwürmchen-Boot, Nacht im Homestay am Kanal. Samstag nur ca. 1,5 Std. zum Flughafen."},
         {"titel": "Option: Floßhaus am Kwai Noi", "text": "Nacht auf einem Floß bei Sai Yok, z. B. River Kwai Jungle Rafts (einfach, ohne Strom) oder Float House River Kwai (gehoben). Samstag dann ca. 4 Std. zum Flughafen."}
       ],
-      "pins": ["friedhof", "tamsuea", "amphawa"],
+      "pins": ["tamsuea", "amphawa"],
       "quellen": []
     },
     {
@@ -364,17 +362,7 @@ nav button.active{color:var(--accent);font-weight:600}
         ]
       },
       {
-        "ort": "Kaeng Krachan", "zeitraum": "Mo 14. – Di 15.12. · 1 Nacht", "pin": [12.875, 99.620], "wunsch": "Nah am Parkeingang (Start 4:15 Uhr)",
-        "hotels": [
-          {"name": "La Atta Kaeng Krachan", "bewertung": "9,7", "preis": 23, "info": "Zimmer mit Balkon, nur noch wenige frei", "link": "https://www.booking.com/hotel/th/la-atta.de.html", "fav": true},
-          {"name": "Kanyapa Resort", "bewertung": "8,5 (66)", "preis": 16, "info": "kostenlos stornierbar", "link": "https://www.booking.com/hotel/th/kanyapa-resort-kanyphaa-aekngkracchaan.de.html"},
-          {"name": "Baan LungYod Resort", "bewertung": "8,7", "preis": 41, "info": "mit Frühstück (das wir verpassen)", "link": "https://www.booking.com/hotel/th/baan-lungyod-resort.de.html"},
-          {"name": "Kaengkrachan Boathouse Paradise", "bewertung": "7,6", "preis": 60, "info": "direkt am Stausee", "link": "https://www.booking.com/hotel/th/kaengkrachan-boathouse-paradise-resort.de.html"}
-        ],
-        "hinweis": "Baan Maka Nature Lodge (9,1) wäre ideal, ist am 14.12. auf Booking aber nicht verfügbar."
-      },
-      {
-        "ort": "Kanchanaburi", "zeitraum": "Di 15. – Sa 19.12. · 4 Nächte", "pin": [14.035, 99.515], "wunsch": "Pool, zentral, gern am Fluss",
+        "ort": "Kanchanaburi", "zeitraum": "Mo 14. – Sa 19.12. · 5 Nächte", "pin": [14.035, 99.515], "wunsch": "Pool, zentral, gern am Fluss",
         "hotels": [
           {"name": "The RiverKwai Bridge Resort 2", "bewertung": "9,1", "preis": 39, "info": "Zweibettzimmer, nahe der Brücke, nur noch wenige frei", "link": "https://www.booking.com/hotel/th/the-riverkwai-bridge-resort-2.de.html", "fav": true},
           {"name": "Thai Garden Resort", "bewertung": "8,8 (430)", "preis": 24, "info": "Bungalow im Garten, sehr günstig", "link": "https://www.booking.com/hotel/th/thai-garden-resort-kanchanaburi.de.html"},
@@ -396,10 +384,9 @@ nav button.active{color:var(--accent);font-weight:600}
   },
   "fluege": [
     ["Uwe", "Sa 19.12., 21:00 ab Suvarnabhumi (BKK) nach Australien"],
-    ["Freund – Variante Trat", "Bangkok Airways, nur ab Suvarnabhumi, Flug ca. 1 Std. Letzter Flug laut Flugplan-Portalen PG 307 um ca. 16:15 (an ca. 17:15). Zeit bei Bangkok Airways prüfen."],
-    ["Freund – Alternativen", "In Bangkok bleiben und So 20.12. morgens fliegen, oder Bus ab Busbahnhof Ekkamai nach Trat."]
+    ["Michi", "Fliegt Sa 19.12. nach Trat und bleibt 8 Nächte auf Koh Chang – alles auf der eigenen Seite „Michi · Koh Chang“ (Link unten)."]
   ],
-  "fluegeQuellen": [["Bangkok Airways: Trat", "https://www.bangkokair.com/eng/flightdeals/view/trat"], ["flightsfrom: BKK–TDX", "https://www.flightsfrom.com/BKK-TDX"]],
+  "fluegeQuellen": [["Bangkok Airways: Trat", "https://www.bangkokair.com/eng/flightdeals/view/trat"]],
   "infos": [
     ["🌅", "Sonne", "Aufgang ca. 6:30, Untergang ca. 17:50 – im Dunkeln nicht mehr Roller fahren."],
     ["🚗", "Linksverkehr", "Autobahnen nach Bangkok teils mit Maut (bar oder Easy Pass am Schalter)."],
@@ -409,6 +396,7 @@ nav button.active{color:var(--accent);font-weight:600}
     ["📱", "Grab", "In Kanchanaburi und Prachuap gibt es Grab-Taxis, in den Parks nicht."]
   ],
   "versionen": [
+    {"nr": "1.3", "datum": "12.12.2026", "neu": ["Route ohne Kaeng Krachan: Mo 14. über Phetchaburi direkt nach Kanchanaburi (5 Nächte)", "Neue Seite für Michi: Flug nach Trat, Anreise, Strände und Hotels auf Koh Chang", "Fehler behoben: Tabs und Infos-Seite luden nach der Mietwagen-Buchung nicht mehr"]},
     {"nr": "1.2", "datum": "11.12.2026", "neu": ["Mietwagen gebucht (Booking.com, 247 €), Rückgabezeit auf 15:00 angepasst"]},
     {"nr": "1.1", "datum": "09.12.2026", "neu": ["Mietwagen: Angebote und Preise ergänzt, Auswahl steht unter „Noch zu entscheiden“"]},
     {"nr": "1.0", "datum": "09.12.2026", "neu": ["Erste Version: Tagesplan, Unterkünfte mit Preisen, Karte, Mietwagen- und Fluginfos"]}
@@ -460,10 +448,11 @@ const favSumme = UK.orte.reduce((s, o) => {
 }, 0);
 $('#tiles').innerHTML = [
   ['tage', '📅', 'Tagesplan', `${DATA.tage.length} Tage, Uhrzeiten und Optionen`],
-  ['unterkunft', '🏨', 'Unterkunft', `3 Orte · Favoriten zusammen ca. ${favSumme} €`],
+  ['unterkunft', '🏨', 'Unterkunft', `2 Orte · Favoriten zusammen ca. ${favSumme} €`],
   ['karte', '🗺️', 'Karte', 'Alle Stationen mit Route'],
   ['infos', '🚗', 'Mietwagen & Flüge', DATA.mietwagen.status]
-].map(([tab, ico, t, d]) => `<button class="tile" data-go="${tab}"><span class="ico">${ico}</span><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join('');
+].map(([tab, ico, t, d]) => `<button class="tile" data-go="${tab}"><span class="ico">${ico}</span><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join('') +
+  `<a class="tile" href="michi.html"><span class="ico">🏝️</span><b>Michi · Koh Chang</b><span>Flug, Anreise, Strände, Hotels (eigene Seite)</span></a>`;
 const V = DATA.versionen;
 $('#neu').innerHTML = `<h3>Neu in Version ${esc(V[0].nr)}</h3><ul style="margin:6px 0 0;padding-left:20px">${V[0].neu.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
   (V.length > 1 ? `<details><summary>Frühere Versionen</summary>${V.slice(1).map(v => `<p class="note"><b>${esc(v.nr)}</b> · ${esc(v.datum)}: ${v.neu.map(esc).join(' · ')}</p>`).join('')}</details>` : '');
@@ -522,9 +511,9 @@ $('#unterkuenfte').innerHTML = UK.orte.map((o, i) => `<div class="card" id="ort-
 // Infos
 const M = DATA.mietwagen;
 $('#mietwagen').innerHTML = `<p style="margin:0 0 6px"><b>${esc(M.status)}</b></p><ul style="margin:0;padding-left:20px;font-size:15px">${M.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-  <div class="src">Links: ${M.links.map(link).join(' · ')}</div>`;
+  ${(M.links || []).length ? `<div class="src">Links: ${M.links.map(link).join(' · ')}</div>` : ''}`;
 $('#fluege').innerHTML = `<table>${DATA.fluege.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
-  <div class="src">Quellen: ${DATA.fluegeQuellen.map(link).join(' · ')}</div>`;
+  <div class="src">Quellen: ${DATA.fluegeQuellen.map(link).join(' · ')} · <a href="michi.html">Michis Seite</a></div>`;
 $('#infos').innerHTML = DATA.infos.map(([i, t, x]) => `<div class="hint"><i>${i}</i><span><b>${esc(t)}:</b> ${esc(x)}</span></div>`).join('');
 
 // Kopieren für WhatsApp
@@ -573,7 +562,7 @@ function initMap(){
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '© OpenStreetMap-Mitwirkende'}).addTo(map);
   const bounds = [];
   // Route: Stationen in Reihenfolge
-  const route = ['huahin', 'aomanao', 'kkhq', 'bruecke', 'bkk'].map(id => [ORT[id].lat, ORT[id].lng]);
+  const route = ['huahin', 'aomanao', 'phetchaburi', 'bruecke', 'bkk'].map(id => [ORT[id].lat, ORT[id].lng]);
   const routeLayer = L.layerGroup([L.polyline(route, {color: '#0f6b6b', weight: 3, dashArray: '6 6'})]);
   ['huahin', 'bkk'].forEach(id => {
     markers[id] = L.marker([ORT[id].lat, ORT[id].lng], {title: ORT[id].name}).bindPopup(`<b>${esc(ORT[id].name)}</b>`).addTo(routeLayer);

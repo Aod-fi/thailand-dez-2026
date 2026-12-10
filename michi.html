@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Michi · Koh Chang</title>
+<meta name="theme-color" content="#0f6b6b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14201f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f6b6b'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%8F%9D%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f3f1ec; --card:#fffdf9; --ink:#1d2827; --muted:#5d6a68; --line:#dcd6ca;
+  --accent:#0f6b6b; --accent-ink:#fff; --warn:#b7791f;
+  --chip:#e8e4da; --fav:#fff4d6; --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111918; --card:#1a2423; --ink:#e7ecea; --muted:#9aa8a5; --line:#2c3836;
+    --accent:#6cc3bd; --accent-ink:#0c1312; --warn:#e0b05a;
+    --chip:#24302e; --fav:#2c2a1d; --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:40px}
+header,main{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding-top:20px}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px}
+.sub{color:var(--muted);font-size:15px}
+h2{font-size:19px;margin:26px 0 8px;scroll-margin-top:56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.card h3{margin:0 0 2px;font-size:17px}
+.note{font-size:14px;color:var(--muted)}
+.chip{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap;display:inline-block;color:var(--ink);text-decoration:none}
+.jump{position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 16px;margin:0 -16px;display:flex;gap:6px;overflow-x:auto}
+.src{font-size:13px;color:var(--muted);margin-top:8px}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{padding:6px 6px 6px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.hotel{border-top:1px solid var(--line);padding:10px 0}
+.hotel:first-of-type{border-top:0}
+.hotel.fav{background:var(--fav);margin:0 -16px;padding:10px 16px}
+.hotel .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.hotel .top b{font-weight:600}
+.hotel .price{font-weight:700;white-space:nowrap}
+.hotel .info{font-size:14px;color:var(--muted)}
+.badge{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:6px;font-size:11.5px;font-weight:700;padding:0 6px;margin-left:6px}
+.warn{border-left:4px solid var(--warn);padding:2px 0 2px 10px;font-size:14.5px;margin:10px 0}
+ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.cols{grid-template-columns:1fr}}
+.wx{font-size:14px;color:var(--muted)}
+.version{font-size:13px;color:var(--muted);text-align:center;margin:24px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <a class="note" href="index.html">← Zur Reiseplanung (Uwe)</a>
+  <h1 id="titel"></h1>
+  <div class="sub" id="untertitel"></div>
+</header>
+<main>
+  <nav class="jump" id="jump"></nav>
+  <div class="card" id="ueberblick"></div>
+
+  <h2 id="anreise">Anreise am 19.12.</h2>
+  <div id="flug"></div>
+
+  <h2 id="straende">White Sand oder Kai Bae?</h2>
+  <div id="strand"></div>
+
+  <h2 id="hotels">Hotels</h2>
+  <p class="note" id="hotel-stand"></p>
+  <div id="hotelliste"></div>
+
+  <h2 id="wetter">Wetter & Gut zu wissen</h2>
+  <div class="card" id="wetterbox"></div>
+  <div class="card" id="infos"></div>
+
+  <p class="version" id="version"></p>
+</main>
+
+<!-- Inhalte: nur hier im JSON-Block pflegen. Keine Buchungsnummern, Adressen oder Telefonnummern privater Personen. -->
+<script type="application/json" id="michi-data">
+{
+  "titel": "Michi · Koh Chang",
+  "untertitel": "Flug nach Trat am Sa 19.12.2026 · 8 Nächte auf der Insel",
+  "stand": "Version 1.3 · Stand 12.12.2026",
+  "ueberblick": {
+    "text": "Ablauf: Sa 19.12. ca. 12–13 Uhr Ankunft am Flughafen Suvarnabhumi (BKK) mit Uwe, dann Flug nach Trat (ca. 1 Std.), von dort per Transfer und Fähre nach Koh Chang (zusammen ca. 3 Std.). Danach 8 Nächte an einem der beiden Strände (Rückreise ab ca. 27.12., Datum noch offen).",
+    "zahlen": [["Flug", "Bangkok Airways, ca. 1 Std., nur ab BKK"], ["Transfer + Fähre", "ca. 3 Std. insgesamt, ab ca. 20 $"], ["Hotel", "unter 100 €/Nacht, Bewertung über 8"]]
+  },
+  "flug": {
+    "hinweis": "Flugzeiten und Preise sind Richtwerte aus Flugportalen (die Quellen widersprechen sich teils, Bangkok Airways selbst ließ sich nicht abrufen). Vor dem Buchen bitte bei Bangkok Airways nachsehen: für den 19.12. sind keine verlässlichen Livedaten gefunden worden.",
+    "tabelle": [
+      ["PG 301", "ca. 08:20", "nur falls Michi früher am Flughafen sein will"],
+      ["PG 305", "ca. 11:40 bis 12:40", "bei Ankunft 12–13 Uhr zu knapp, nicht empfohlen"],
+      ["PG 309", "ca. 14:45", "passt zu Ankunft 12–13 Uhr (laut einer Quelle)"],
+      ["PG 307", "ca. 16:15 bis 16:55", "passt auch, Ankunft Trat ca. 17:15–18:00"]
+    ],
+    "punkte": [
+      "Preis: Beispielpreise für einen Samstag lagen bei ca. 3.200 THB (PG 307) bis ca. 4.700 THB (PG 305), also etwa 80–120 €. Skyscanner nennt ab ca. 46 $ als günstigsten Preis. Aktuellen Preis beim Buchen prüfen.",
+      "Empfehlung: Flug am Nachmittag (PG 309 oder PG 307). Bei Ankunft in Trat ab ca. 17 Uhr zuerst klären, wann die letzte Fähre ab Ao Thammachat fährt (dazu fanden sich keine verlässlichen Zeiten), und dem Hotel die späte Ankunft ankündigen.",
+      "Transfer: Trat Flughafen → Pier Ao Thammachat → Fähre (25–40 Min., ca. 80–120 THB). Kombitickets ab ca. 20 $ (12Go) bis ca. 62 $ (Shared-Transfer). Ob die Fähre Centrepoint wieder fährt, ist unklar, Ao Thammachat ist sicher.",
+      "Plan B ohne Flug: Bus ab Suvarnabhumi nach Trat (z. B. Cherdchai Tour ab ca. 288 THB, ca. 5 Std., Abfahrten laut Portal 10:20 und 20:35), danach Fähre. Ab Ekkamai gibt es ebenfalls Busse (ca. 270–290 THB, 5–7 Std.)."
+    ],
+    "quellen": [
+      ["bangkok-airway.com: Zeiten", "https://www.bangkok-airway.com/bangkok-to-trat"],
+      ["domesticflightsthailand.com: Preise", "https://domesticflightsthailand.com/bangkok-to-trat"],
+      ["Skyscanner BKK–TDX", "https://www.skyscanner.com/routes/bkk/tdx/bangkok-suvarnabhumi-to-trat.html"],
+      ["Bangkok Airways: Trat", "https://www.bangkokair.com/eng/flightdeals/view/trat"],
+      ["I am Koh Chang: Trat Airport", "https://iamkohchang.com/getting-here/trat-airport.html"],
+      ["12Go: Trat–Koh Chang", "https://12go.asia/en/travel/trat/koh-chang/"],
+      ["Explorer Tom: Fähre", "https://explorertom.com/en/ferry-trat-koh-chang-tips/"],
+      ["12Go: Bus ab BKK nach Trat", "https://12go.asia/en/bus/suvarnabhumi-airport/trat"]
+    ]
+  },
+  "straende": [
+    {"name": "White Sand Beach (Hat Sai Khao)", "pro": ["Größter und beliebtester Strand der Insel", "Viele Restaurants, Bars, Livemusik", "Viel Auswahl bei Unterkünften, schon ab ca. 25 $"], "contra": ["Am vollsten", "Abends laut, je nach Lage"]},
+    {"name": "Kai Bae Beach", "pro": ["Ruhiger, familiärer", "Zentral an der Westküste, kurze Wege zu Wasserfällen und den anderen Stränden", "Gute Restaurants, ein paar Bars"], "contra": ["Sand teils mit Kieseln gemischt (Quellen widersprechen sich)", "Weniger Nightlife"]}
+  ],
+  "strandHinweis": "Kurz gesagt: White Sand für Trubel, Auswahl und Abende unter Leuten. Kai Bae für Ruhe und zentrale Lage. Beide liegen an der Westküste, ein Wechsel ist per Taxi oder Roller möglich.",
+  "strandQuellen": [["I am Koh Chang: Inselguide", "https://iamkohchang.com/guide/island-guide.html"], ["Bookaway: Strände", "https://bookaway.com/blog/most-idyllic-beaches-in-koh-chang"], ["Hotels.com: Strände", "https://en.hoteles.com/go/thailand/best-beaches-koh-chang"]],
+  "hotelStand": "Bewertungen und Preise stammen aus Suchtreffern von Booking.com und Trip.com und zeigen verschiedene Zeitpunkte, daher sind sie nur Richtwerte. Preise in US-Dollar pro Zimmer und Nacht (100 € ≈ 105–115 $). Für den 19.–27.12. bitte vor dem Buchen auf Booking mit den Daten prüfen: Weihnachtszeit ist Hochsaison und der Preis kann deutlich höher liegen.",
+  "hotels": [
+    {
+      "ort": "Kai Bae Beach", "booking": "https://www.booking.com/district/th/ko-chang-th/kaibaebeach.html",
+      "liste": [
+        {"name": "GajaPuri Resort Koh Chang", "bew": "9,0–9,1", "preis": "ca. 96 $", "info": "ca. 1.450 Bewertungen, bester Kai-Bae-Treffer im Budget", "fav": true},
+        {"name": "Mam Kaibae Hotel", "bew": "8,6", "preis": "ca. 69 $", "info": "ca. 970 Bewertungen, günstig"},
+        {"name": "SYLVAN Koh Chang", "bew": "8,0+", "preis": "ca. 79 $", "info": "Bewertung knapp über 8"},
+        {"name": "Kacha Resort & Spa", "bew": "8,3", "preis": "offen", "info": "Preis nicht gefunden"},
+        {"name": "Kaibae Hut Resort", "bew": "8,2", "preis": "offen", "info": "einfach, Preis nicht gefunden"}
+      ],
+      "ausserhalb": "Über Budget: Kai Bae Beach Resort (8,9, ab ca. 158 $) und Siam Bay Resort (8,6, ca. 178 $)."
+    },
+    {
+      "ort": "White Sand Beach", "booking": "https://www.booking.com/district/th/ko-chang-th/whitesandsbeach.html",
+      "liste": [
+        {"name": "Du Talay Hotel Koh Chang", "bew": "8,9", "preis": "ab ca. 28 $", "info": "laut Trip.com", "fav": true},
+        {"name": "Koh Chang Lagoon Princess", "bew": "8,9", "preis": "ab ca. 39 $", "info": "laut Trip.com"},
+        {"name": "Alina Grande Hotel & Resort", "bew": "8,4–8,9", "preis": "ab ca. 23 $", "info": "Booking 8,4 (353 Bew.), Trip.com 8,9"},
+        {"name": "Banpu Koh Chang Resort", "bew": "8,1–8,9", "preis": "ab ca. 42 $", "info": "Preise je nach Quelle sehr unterschiedlich (bis ca. 113 $)"},
+        {"name": "KC Grande Resort", "bew": "8,7–9,0", "preis": "ca. 103–114 $", "info": "Grenzfall am Budget, über 2.500 Bewertungen"},
+        {"name": "Sea-Sun Bungalow & Resort", "bew": "8,3", "preis": "offen", "info": "Bungalows, Preis nicht gefunden"},
+        {"name": "The Chill Resort and Spa", "bew": "9,6", "preis": "offen", "info": "Top-Bewertung, Preis prüfen"},
+        {"name": "Sol Beach Koh Chang", "bew": "9,2", "preis": "offen", "info": "Preis prüfen"},
+        {"name": "Santhiya Koh Chang Resort", "bew": "9,1", "preis": "offen", "info": "Preis prüfen"}
+      ]
+    }
+  ],
+  "wetter": "Dezember ist Hochsaison: trocken und sonnig, im Schnitt nur 1–3 Regentage. Meer ca. 26–28 °C, Dezember ist aber der windigste Monat (bis ca. 25 km/h).",
+  "wetterQuellen": [["I am Koh Chang: Wetter", "https://iamkohchang.com/koh-chang-weather"], ["Wetter Dezember", "https://www.holiday-weather.com/ko_chang/averages/december"]],
+  "infos": [
+    ["🛵", "Roller", "Auf der Insel gibt es viele Steigungen, Roller nur mit Helm und Führerschein fahren."],
+    ["💵", "Bargeld", "Fähre, Sammeltaxis und kleine Läden meist nur bar."],
+    ["⛴️", "Rückreise", "Rückflug aus Trat oder Fähre und Bus nach Bangkok rechtzeitig planen, Datum steht noch offen."]
+  ]
+}
+</script>
+<script>
+const D = JSON.parse(document.getElementById('michi-data').textContent);
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link = ([t, l]) => `<a href="${esc(l)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+
+$('#titel').textContent = D.titel;
+$('#untertitel').textContent = D.untertitel;
+$('#version').textContent = D.stand;
+$('#jump').innerHTML = [['anreise','✈️ Anreise'],['straende','🏖️ Strände'],['hotels','🏨 Hotels'],['wetter','☀️ Wetter']]
+  .map(([id, t]) => `<a class="chip" href="#${id}">${t}</a>`).join('');
+
+$('#ueberblick').innerHTML = `<p style="margin:0 0 8px">${esc(D.ueberblick.text)}</p>
+  <table>${D.ueberblick.zahlen.map(([k, v]) => `<tr><td style="color:var(--muted);width:36%">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>`;
+
+const F = D.flug;
+$('#flug').innerHTML = `<div class="card">
+  <div class="warn">${esc(F.hinweis)}</div>
+  <table><tr><th>Flug</th><th>Abflug BKK</th><th>Passt?</th></tr>
+  ${F.tabelle.map(([a, b, c]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</table>
+  <ul>${F.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+  <div class="src">Quellen: ${F.quellen.map(link).join(' · ')}</div>
+</div>`;
+
+$('#strand').innerHTML = `<div class="cols">${D.straende.map(s => `<div class="card" style="margin:0">
+  <h3>${esc(s.name)}</h3>
+  <ul>${s.pro.map(x => `<li>👍 ${esc(x)}</li>`).join('')}${s.contra.map(x => `<li>👎 ${esc(x)}</li>`).join('')}</ul>
+</div>`).join('')}</div>
+<div class="card"><p style="margin:0">${esc(D.strandHinweis)}</p>
+<div class="src">Quellen: ${D.strandQuellen.map(link).join(' · ')}</div></div>`;
+
+$('#hotel-stand').textContent = D.hotelStand;
+$('#hotelliste').innerHTML = D.hotels.map(o => `<div class="card">
+  <h3>${esc(o.ort)}</h3>
+  <div style="margin-top:8px">${o.liste.map(h => `<div class="hotel${h.fav ? ' fav' : ''}">
+    <div class="top"><span><b>${esc(h.name)}</b>${h.fav ? '<span class="badge">Vorschlag</span>' : ''}</span><span class="price">${esc(h.preis)}</span></div>
+    <div class="info">★ ${esc(h.bew)} · ${esc(h.info)}</div></div>`).join('')}</div>
+  ${o.ausserhalb ? `<p class="note">${esc(o.ausserhalb)}</p>` : ''}
+  <div class="src"><a href="${esc(o.booking)}" target="_blank" rel="noopener">Alle Hotels am ${esc(o.ort)} auf Booking.com</a></div>
+</div>`).join('');
+
+$('#wetterbox').innerHTML = `<p style="margin:0">${esc(D.wetter)}</p><div class="wx" id="wx" style="margin-top:6px"></div>
+  <div class="src">Quellen: ${D.wetterQuellen.map(link).join(' · ')}</div>`;
+$('#infos').innerHTML = D.infos.map(([i, t, x]) => `<p style="margin:4px 0"><span>${i}</span> <b>${esc(t)}:</b> ${esc(x)}</p>`).join('');
+
+// Vorhersage Koh Chang (Open-Meteo, ohne Schlüssel); erst verfügbar, wenn die Tage in Reichweite sind
+(async () => {
+  try {
+    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=12.10&longitude=102.33&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FBangkok&start_date=2026-12-19&end_date=2026-12-25');
+    if (!r.ok) return;
+    const x = (await r.json()).daily; if (!x || !x.time) return;
+    const ic = c => c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 82 ? '🌦️' : '⛈️';
+    $('#wx').innerHTML = 'Vorhersage (Open-Meteo): ' + x.time.map((t, i) => `${new Date(t + 'T12:00:00').toLocaleDateString('de-DE', {weekday: 'short', day: 'numeric'})} ${ic(x.weather_code[i])} ${Math.round(x.temperature_2m_max[i])}° (${x.precipitation_probability_max[i] ?? '–'} %)`).join(' · ');
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
