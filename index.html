@@ -84,6 +84,7 @@ a.btn.primary,button.btn.primary{background:var(--accent);color:var(--accent-ink
 .hotel .top a:hover{text-decoration:underline}
 .hotel .price{font-weight:700;white-space:nowrap}
 .hotel .info{font-size:14px;color:var(--muted)}
+.hlinks{display:flex;gap:8px;margin-top:6px}.hlinks a{font-size:13px;font-weight:600;color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:3px 10px;text-decoration:none}
 .badge{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:6px;font-size:11.5px;font-weight:700;padding:0 6px;margin-left:6px;vertical-align:2px}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
 button.chip{appearance:none;border:1px solid var(--line);font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;padding:5px 11px}
@@ -350,7 +351,7 @@ nav button.active{color:var(--accent);font-weight:600}
     }
   ],
   "unterkuenfte": {
-    "stand": "Preise laut Booking.com, Stand 09.12.2026, pro Zimmer und Nacht, Einzelbelegung. Wir brauchen 2 Zimmer. Budget: zusammen bis 80–100 € pro Nacht. Stand 12.12.: Livepreise für unsere Daten lassen sich hier nicht abrufen – vor dem Buchen auf Booking mit den Daten prüfen. Neu aufgenommen: zwei Hotels mit Pool in Kanchanaburi (Preis offen).",
+    "stand": "Preise laut Booking.com, Stand 09.12.2026, pro Zimmer und Nacht, Einzelbelegung. Wir brauchen 2 Zimmer. Budget: zusammen bis 80–100 € pro Nacht. Stand 12.12.: Livepreise für unsere Daten lassen sich hier nicht abrufen – vor dem Buchen auf Booking mit den Daten prüfen. Stand 12.12. (Version 1.6): Kanchanaburi neu sortiert; Bewertungen und Richtpreise aus Web-Aggregatoren, Preise nicht live bestätigt. Links öffnen sich auf dem iPhone in der Booking.com- bzw. Agoda-App.",
     "orte": [
       {
         "ort": "Prachuap / Ao Manao", "zeitraum": "Sa 12. – Mo 14.12. · 2 Nächte", "pin": [11.800, 99.800], "wunsch": "Strandnah, beide Nächte im selben Hotel",
@@ -366,13 +367,13 @@ nav button.active{color:var(--accent);font-weight:600}
       {
         "ort": "Kanchanaburi", "zeitraum": "Mo 14. – Sa 19.12. · 5 Nächte", "pin": [14.035, 99.515], "wunsch": "Pool, zentral, gern am Fluss",
         "hotels": [
-          {"name": "The RiverKwai Bridge Resort 2", "bewertung": "9,1", "preis": 39, "info": "Zweibettzimmer, nahe der Brücke, nur noch wenige frei", "link": "https://www.booking.com/hotel/th/the-riverkwai-bridge-resort-2.de.html", "fav": true},
-          {"name": "Thai Garden Resort", "bewertung": "8,8 (430)", "preis": 24, "info": "Bungalow im Garten, sehr günstig", "link": "https://www.booking.com/hotel/th/thai-garden-resort-kanchanaburi.de.html"},
-          {"name": "Jim Guesthouse", "bewertung": "8,6 (346)", "preis": 38, "info": "mit Frühstück, kostenlos stornierbar", "link": "https://www.booking.com/hotel/th/jim-guest-house.de.html"},
-          {"name": "Kanchanaburi City Hotel", "bewertung": "8,6 (1.317)", "preis": 39, "info": "zentral, nicht am Fluss", "link": "https://www.booking.com/hotel/th/kanchanaburi-city.de.html"},
-          {"name": "The Bridge Residence", "bewertung": "8,6 (1.329)", "preis": 52, "info": "an der Brücke, Frühstück – etwas über Budget", "link": "https://www.booking.com/hotel/th/the-bridge-residence-kanchanaburi-city1.de.html"},
-          {"name": "U Inchantree Kanchanaburi", "bewertung": "sehr gut (1.405 Bewertungen)", "preis": null, "preisText": "Preis prüfen (ca. 40–90 $)", "info": "NEU: Pool, am Fluss, Tripadvisor 4,5/5. Preise je Quelle sehr unterschiedlich", "link": "https://www.booking.com/landmark/th/the-bridge-of-the-river-kwai.html"},
-          {"name": "Natee The Riverfront Hotel", "bewertung": "Tripadvisor 4,3/5", "preis": null, "preisText": "Preis prüfen (ca. 20–60 $)", "info": "NEU: am Fluss, Pool laut Gästen sauber", "link": "https://www.booking.com/landmark/th/the-bridge-of-the-river-kwai.html"}
+          {"name": "Sabai@Kan Resort", "bewertung": "9,2 (ca. 500)", "preis": 32, "preisText": "ca. 32 € (ab 1.223 THB, Richtwert)", "info": "Pool, ca. 5 km außerhalb, Fluss nur in der Nähe (nicht direkt am Wasser). Mit Auto kein Problem, günstig", "link": "https://www.booking.com/searchresults.de.html?ss=Sabai%40Kan+Resort+Kanchanaburi", "linkAgoda": "https://www.agoda.com/sabai-kan-resort/hotel/kanchanaburi-th.html", "fav": true},
+          {"name": "Inchantree Doo Pool", "bewertung": "8,6 (ca. 850)", "preis": 55, "preisText": "ca. 50–75 € (Richtwert)", "info": "Pool, direkt am Fluss, an der Brücke. Zwei Zimmer wohl über Budget", "link": "https://www.booking.com/hotel/th/inchantreedoopool.html", "linkAgoda": "https://www.agoda.com/inchantreedoopool/hotel/kanchanaburi-th.html", "alt": true},
+          {"name": "The RiverKwai Bridge Resort 2", "bewertung": "9,1", "preis": 39, "info": "Zweibettzimmer, 4 Min. zu Fuß zur Brücke, Pool unbestätigt (Stand 09.12.)", "link": "https://www.booking.com/hotel/th/the-riverkwai-bridge-resort-2.html", "linkAgoda": "https://www.agoda.com/river-kwai-bridge-resort-2/hotel/kanchanaburi-th.html"},
+          {"name": "Kanchanaburi City Hotel", "bewertung": "8,6 (1.317)", "preis": 39, "info": "zentral, nicht am Fluss, Pool unbestätigt (Stand 09.12.)", "link": "https://www.booking.com/hotel/th/kanchanaburi-city.html", "linkAgoda": "https://www.agoda.com/kanchanaburi-city-hotel/hotel/kanchanaburi-th.html"},
+          {"name": "The Bridge Residence", "bewertung": "8,6 (1.329)", "preis": 52, "info": "an der Brücke, Frühstück – etwas über Budget (Stand 09.12.)", "link": "https://www.booking.com/hotel/th/the-bridge-residence-kanchanaburi-city1.html", "linkAgoda": "https://www.agoda.com/the-bridge-residence-hotel/hotel/kanchanaburi-th.html"},
+          {"name": "Natee The Riverfront Hotel", "bewertung": "Tripadvisor 4,3/5", "preis": null, "preisText": "Preis prüfen (ca. 20–60 $)", "info": "am Fluss, Pool laut Gästen sauber; nur Agoda-Link bestätigt", "link": "", "linkAgoda": "https://www.agoda.com/natee-the-riverfront-hotel-kanchanaburi_2/hotel/kanchanaburi-th.html"},
+          {"name": "Thai Garden Resort", "bewertung": "8,8 (430)", "preis": 24, "info": "Bungalow im Garten, sehr günstig (Stand 09.12.)", "link": "https://www.booking.com/hotel/th/thai-garden-resort-kanchanaburi.html", "linkAgoda": ""}
         ]
       }
     ]
@@ -434,6 +435,7 @@ nav button.active{color:var(--accent);font-weight:600}
     ["📱", "Grab", "In Kanchanaburi und Prachuap gibt es Grab-Taxis, in den Parks nicht."]
   ],
   "versionen": [
+    {"nr": "1.6", "datum": "12.12.2026", "neu": ["Hotels Kanchanaburi neu sortiert: Favorit Sabai@Kan Resort, Alternative Inchantree Doo Pool", "Je Hotel Links zur Booking.com- und Agoda-Seite (öffnen in der App)"]},
     {"nr": "1.5", "datum": "12.12.2026", "neu": ["Hotel Prachuap gebucht: Srisanor Café & Boutique Resort (990 THB pro Zimmer und Nacht)", "Michis Seite in Reise, Strände, Hotels, Aktivitäten und Wetter unterteilt", "Michis Rückflug am 27.12. eingetragen, Hinweise zur Rückreise"]},
     {"nr": "1.4", "datum": "12.12.2026", "neu": ["Mo 14.: ausgearbeitete Route über Phetchaburi (Palast, Höhle) nach Kanchanaburi", "Checkliste für Abholung und Rückgabe des Mietwagens (Tab Infos)", "Zwei weitere Hotels mit Pool in Kanchanaburi, Hinweis zum Preisstand", "Michi: Aktivitäten auf Koh Chang"]},
     {"nr": "1.3", "datum": "12.12.2026", "neu": ["Route ohne Kaeng Krachan: Mo 14. über Phetchaburi direkt nach Kanchanaburi (5 Nächte)", "Neue Seite für Michi: Flug nach Trat, Anreise, Strände und Hotels auf Koh Chang", "Fehler behoben: Tabs und Infos-Seite luden nach der Mietwagen-Buchung nicht mehr"]},
@@ -539,10 +541,11 @@ $('#u-stand').textContent = UK.stand;
 $('#unterkuenfte').innerHTML = UK.orte.map((o, i) => `<div class="card" id="ort-${i}">
   <h3>${esc(o.ort)}</h3>
   <div class="note">${esc(o.zeitraum)} · Wunsch: ${esc(o.wunsch)}</div>
-  <div style="margin-top:8px">${o.hotels.map(h => `<div class="hotel${h.fav ? ' fav' : ''}">
-    <div class="top"><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.name)}</a>${h.fav ? `<span class="badge">${h.gewaehlt ? 'Gebucht' : 'Favorit'}</span>` : ''}
+  <div style="margin-top:8px">${o.hotels.map(h => `<div class="hotel${h.fav || h.alt ? ' fav' : ''}">
+    <div class="top"><a href="${esc(h.link || h.linkAgoda)}" target="_blank" rel="noopener">${esc(h.name)}</a>${h.fav ? `<span class="badge">${h.gewaehlt ? 'Gebucht' : 'Favorit'}</span>` : ''}${h.alt ? '<span class="badge">Alternative</span>' : ''}
       <span style="flex:1"></span><span class="price">${h.preis ? `ca. ${h.preis} €` : esc(h.preisText || 'Preis prüfen')}</span></div>
     <div class="info">★ ${esc(h.bewertung)} · ${esc(h.info)}</div>
+    ${h.link || h.linkAgoda ? `<div class="hlinks">${h.link ? `<a href="${esc(h.link)}" target="_blank" rel="noopener">Booking.com</a>` : ''}${h.linkAgoda ? `<a href="${esc(h.linkAgoda)}" target="_blank" rel="noopener">Agoda</a>` : ''}</div>` : ''}
   </div>`).join('')}</div>
   ${o.hinweis ? `<p class="note">${esc(o.hinweis)}</p>` : ''}
   <div class="actions"><button class="btn primary" data-hpoll="${i}">Als Umfrage kopieren</button><button class="btn" data-map="hotel-${i}">Auf Karte</button></div>
