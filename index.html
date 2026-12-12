@@ -182,7 +182,7 @@ nav button.active{color:var(--accent);font-weight:600}
     "anstehend": [
       [true, "Route festgelegt – ohne Kaeng Krachan: Mo 14. direkt über Phetchaburi nach Kanchanaburi", false],
       [true, "Mietwagen gebucht über Booking.com (12.12. 11:00 – 19.12. 15:00, 247 €)", false],
-      [false, "Hotel Prachuap buchen – langes Wochenende, wird knapp", true],
+      [true, "Hotel Prachuap gebucht und eingecheckt: Srisanor Café & Boutique Resort (990 THB pro Zimmer, 2 Nächte)", false],
       [false, "Hotel Kanchanaburi buchen (5 Nächte, Mo 14. – Sa 19.)", true],
       [false, "Sa 12.: Checkliste für die Mietwagen-Übernahme durchgehen (Tab Infos)", false],
       [false, "Sa 12.: Khao Lom Muak (So 13.) und Hotel Prachuap entscheiden – Wetter prüfen", false],
@@ -355,7 +355,8 @@ nav button.active{color:var(--accent);font-weight:600}
       {
         "ort": "Prachuap / Ao Manao", "zeitraum": "Sa 12. – Mo 14.12. · 2 Nächte", "pin": [11.800, 99.800], "wunsch": "Strandnah, beide Nächte im selben Hotel",
         "hotels": [
-          {"name": "Irak Resort Ao Manao", "bewertung": "9,1", "preis": 24, "info": "ca. 2 km bis Ao Manao, am nächsten dran", "link": "https://www.booking.com/hotel/th/irak-resort.de.html", "fav": true},
+          {"name": "Srisanor Café & Boutique Resort", "bewertung": "–", "preis": 25, "preisText": "990 THB (ca. 25 €)", "info": "GEBUCHT, am 12.12. eingecheckt: 990 THB pro Zimmer und Nacht, ca. 2,7 km bis Ao Manao", "link": "https://www.booking.com/searchresults.de.html?ss=Srisanor+Boutique+Hotel+Prachuap", "fav": true, "gewaehlt": true},
+          {"name": "Irak Resort Ao Manao", "bewertung": "9,1", "preis": 24, "info": "ca. 2 km bis Ao Manao, am nächsten dran", "link": "https://www.booking.com/hotel/th/irak-resort.de.html"},
           {"name": "Mountain&Sea Hotel", "bewertung": "9,0 (397)", "preis": 32, "info": "mit Frühstück, viele Bewertungen", "link": "https://www.booking.com/hotel/th/mountain-amp-sea-prachuap.de.html"},
           {"name": "Pruksa Resort", "bewertung": "9,1", "preis": 24, "info": "ca. 2,8 km bis Ao Manao, kostenlos stornierbar", "link": "https://www.booking.com/hotel/th/eruue-nphrksaa-riis-rth.de.html"},
           {"name": "Suk Thawee Resort Ao Manao", "bewertung": "9,0", "preis": 15, "info": "ca. 2,5 km, Frühstück, kostenlos stornierbar", "link": "https://www.booking.com/hotel/th/sukhthwiiriis-rth.de.html"},
@@ -421,7 +422,7 @@ nav button.active{color:var(--accent);font-weight:600}
   },
   "fluege": [
     ["Uwe", "Sa 19.12., 21:00 ab Suvarnabhumi (BKK) nach Australien"],
-    ["Michi", "Fliegt Sa 19.12. nach Trat und bleibt 8 Nächte auf Koh Chang – alles auf der eigenen Seite „Michi · Koh Chang“ (Link unten)."]
+    ["Michi", "Fliegt Sa 19.12. nach Trat, 8 Nächte auf Koh Chang, Rückflug Sa 27.12. – alles auf der eigenen Seite „Michi · Koh Chang“ (Link unten)."]
   ],
   "fluegeQuellen": [["Bangkok Airways: Trat", "https://www.bangkokair.com/eng/flightdeals/view/trat"]],
   "infos": [
@@ -433,6 +434,7 @@ nav button.active{color:var(--accent);font-weight:600}
     ["📱", "Grab", "In Kanchanaburi und Prachuap gibt es Grab-Taxis, in den Parks nicht."]
   ],
   "versionen": [
+    {"nr": "1.5", "datum": "12.12.2026", "neu": ["Hotel Prachuap gebucht: Srisanor Café & Boutique Resort (990 THB pro Zimmer und Nacht)", "Michis Seite in Reise, Strände, Hotels, Aktivitäten und Wetter unterteilt", "Michis Rückflug am 27.12. eingetragen, Hinweise zur Rückreise"]},
     {"nr": "1.4", "datum": "12.12.2026", "neu": ["Mo 14.: ausgearbeitete Route über Phetchaburi (Palast, Höhle) nach Kanchanaburi", "Checkliste für Abholung und Rückgabe des Mietwagens (Tab Infos)", "Zwei weitere Hotels mit Pool in Kanchanaburi, Hinweis zum Preisstand", "Michi: Aktivitäten auf Koh Chang"]},
     {"nr": "1.3", "datum": "12.12.2026", "neu": ["Route ohne Kaeng Krachan: Mo 14. über Phetchaburi direkt nach Kanchanaburi (5 Nächte)", "Neue Seite für Michi: Flug nach Trat, Anreise, Strände und Hotels auf Koh Chang", "Fehler behoben: Tabs und Infos-Seite luden nach der Mietwagen-Buchung nicht mehr"]},
     {"nr": "1.2", "datum": "11.12.2026", "neu": ["Mietwagen gebucht (Booking.com, 247 €), Rückgabezeit auf 15:00 angepasst"]},
@@ -490,7 +492,7 @@ $('#tiles').innerHTML = [
   ['karte', '🗺️', 'Karte', 'Alle Stationen mit Route'],
   ['infos', '🚗', 'Mietwagen & Flüge', DATA.mietwagen.status]
 ].map(([tab, ico, t, d]) => `<button class="tile" data-go="${tab}"><span class="ico">${ico}</span><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join('') +
-  `<a class="tile" href="michi.html"><span class="ico">🏝️</span><b>Michi · Koh Chang</b><span>Flug, Anreise, Strände, Hotels (eigene Seite)</span></a>`;
+  `<a class="tile" href="michi.html"><span class="ico">🏝️</span><b>Michi · Koh Chang</b><span>Reise, Strände, Hotels, Aktivitäten, Wetter (eigene Seite)</span></a>`;
 const V = DATA.versionen;
 $('#neu').innerHTML = `<h3>Neu in Version ${esc(V[0].nr)}</h3><ul style="margin:6px 0 0;padding-left:20px">${V[0].neu.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
   (V.length > 1 ? `<details><summary>Frühere Versionen</summary>${V.slice(1).map(v => `<p class="note"><b>${esc(v.nr)}</b> · ${esc(v.datum)}: ${v.neu.map(esc).join(' · ')}</p>`).join('')}</details>` : '');
@@ -538,7 +540,7 @@ $('#unterkuenfte').innerHTML = UK.orte.map((o, i) => `<div class="card" id="ort-
   <h3>${esc(o.ort)}</h3>
   <div class="note">${esc(o.zeitraum)} · Wunsch: ${esc(o.wunsch)}</div>
   <div style="margin-top:8px">${o.hotels.map(h => `<div class="hotel${h.fav ? ' fav' : ''}">
-    <div class="top"><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.name)}</a>${h.fav ? '<span class="badge">Favorit</span>' : ''}
+    <div class="top"><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.name)}</a>${h.fav ? `<span class="badge">${h.gewaehlt ? 'Gebucht' : 'Favorit'}</span>` : ''}
       <span style="flex:1"></span><span class="price">${h.preis ? `ca. ${h.preis} €` : esc(h.preisText || 'Preis prüfen')}</span></div>
     <div class="info">★ ${esc(h.bewertung)} · ${esc(h.info)}</div>
   </div>`).join('')}</div>

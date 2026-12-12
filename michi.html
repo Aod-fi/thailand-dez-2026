@@ -51,6 +51,13 @@ ul{margin:6px 0 0;padding-left:20px;font-size:15px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:520px){.cols{grid-template-columns:1fr}}
 .wx{font-size:14px;color:var(--muted)}
+section{display:none}
+section.active{display:block}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:1000}
+nav button{flex:1;max-width:190px;appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button .ico{font-size:20px;line-height:1}
+nav button.active{color:var(--accent);font-weight:600}
 .version{font-size:13px;color:var(--muted);text-align:center;margin:24px 0 0}
 </style>
 </head>
@@ -61,38 +68,53 @@ ul{margin:6px 0 0;padding-left:20px;font-size:15px}
   <div class="sub" id="untertitel"></div>
 </header>
 <main>
-  <nav class="jump" id="jump"></nav>
-  <div class="card" id="ueberblick"></div>
-
-  <h2 id="anreise">Anreise am 19.12.</h2>
-  <div id="flug"></div>
-
-  <h2 id="straende">White Sand oder Kai Bae?</h2>
-  <div id="strand"></div>
-
-  <h2 id="hotels">Hotels</h2>
-  <p class="note" id="hotel-stand"></p>
-  <div id="hotelliste"></div>
-
-  <h2 id="aktiv">Aktivitäten</h2>
-  <p class="note">Preise sind Richtwerte aus Buchungsportalen und können sich ändern. Bei Touren am besten im Hotel oder bei einem Anbieter vor Ort nach dem aktuellen Preis fragen.</p>
-  <div id="aktivitaeten"></div>
-
-  <h2 id="wetter">Wetter & Gut zu wissen</h2>
-  <div class="card" id="wetterbox"></div>
-  <div class="card" id="infos"></div>
-
+  <section id="tab-reise" class="active">
+    <h2>Überblick</h2>
+    <div class="card" id="ueberblick"></div>
+    <h2 id="anreise">Hinreise Sa 19.12.</h2>
+    <div id="flug"></div>
+    <h2 id="rueck">Rückreise Sa 27.12.</h2>
+    <div id="rueckreise"></div>
+  </section>
+  <section id="tab-straende">
+    <h2>White Sand oder Kai Bae?</h2>
+    <div id="strand"></div>
+  </section>
+  <section id="tab-hotels">
+    <h2>Hotels</h2>
+    <p class="note" id="hotel-stand"></p>
+    <div id="hotelliste"></div>
+  </section>
+  <section id="tab-aktiv">
+    <h2>Aktivitäten</h2>
+    <p class="note">Preise sind Richtwerte aus Buchungsportalen und können sich ändern. Bei Touren am besten im Hotel oder bei einem Anbieter vor Ort nach dem aktuellen Preis fragen.</p>
+    <div id="aktivitaeten"></div>
+  </section>
+  <section id="tab-wetter">
+    <h2>Wetter</h2>
+    <div class="card" id="wetterbox"></div>
+    <h2>Gut zu wissen</h2>
+    <div class="card" id="infos"></div>
+  </section>
   <p class="version" id="version"></p>
 </main>
+
+<nav>
+  <button data-tab="reise" class="active"><span class="ico">✈️</span>Reise</button>
+  <button data-tab="straende"><span class="ico">🏖️</span>Strände</button>
+  <button data-tab="hotels"><span class="ico">🏨</span>Hotels</button>
+  <button data-tab="aktiv"><span class="ico">🎒</span>Aktivitäten</button>
+  <button data-tab="wetter"><span class="ico">☀️</span>Wetter</button>
+</nav>
 
 <!-- Inhalte: nur hier im JSON-Block pflegen. Keine Buchungsnummern, Adressen oder Telefonnummern privater Personen. -->
 <script type="application/json" id="michi-data">
 {
   "titel": "Michi · Koh Chang",
-  "untertitel": "Flug nach Trat am Sa 19.12.2026 · 8 Nächte auf der Insel",
-  "stand": "Version 1.4 · Stand 12.12.2026",
+  "untertitel": "Flug nach Trat am Sa 19.12.2026 · 8 Nächte auf der Insel · zurück am Sa 27.12.",
+  "stand": "Version 1.5 · Stand 12.12.2026",
   "ueberblick": {
-    "text": "Ablauf: Sa 19.12. ca. 12–13 Uhr Ankunft am Flughafen Suvarnabhumi (BKK) mit Uwe, dann Flug nach Trat (ca. 1 Std.), von dort per Transfer und Fähre nach Koh Chang (zusammen ca. 3 Std.). Danach 8 Nächte an einem der beiden Strände (Rückreise ab ca. 27.12., Datum noch offen).",
+    "text": "Ablauf: Sa 19.12. ca. 12–13 Uhr Ankunft am Flughafen Suvarnabhumi (BKK) mit Uwe, dann Flug nach Trat (ca. 1 Std.), von dort per Transfer und Fähre nach Koh Chang (zusammen ca. 3 Std.). Danach 8 Nächte an einem der beiden Strände, Rückflug am Sa 27.12.",
     "zahlen": [["Flug", "Bangkok Airways, ca. 1 Std., nur ab BKK"], ["Transfer + Fähre", "ca. 3 Std. insgesamt, ab ca. 20 $"], ["Hotel", "unter 100 €/Nacht, Bewertung über 8"]]
   },
   "flug": {
@@ -119,6 +141,16 @@ ul{margin:6px 0 0;padding-left:20px;font-size:15px}
       ["Explorer Tom: Fähre", "https://explorertom.com/en/ferry-trat-koh-chang-tips/"],
       ["12Go: Bus ab BKK nach Trat", "https://12go.asia/en/bus/suvarnabhumi-airport/trat"]
     ]
+  },
+  "rueckreise": {
+    "hinweis": "Michi fliegt am Sa 27.12. zurück. Ziel und Uhrzeit stehen noch nicht fest; danach richtet sich, wann er die Insel verlassen muss.",
+    "punkte": [
+      "Von Koh Chang zurück: Fähre nach Ao Thammachat (25–40 Min.), dort Taxi oder Minivan zum Flughafen Trat bzw. zum Busbahnhof. Mit Puffer rechnen, insgesamt ca. 3 Std. bis zum Flughafen Trat.",
+      "Variante Flug: Bangkok Airways Trat → Suvarnabhumi (ca. 1 Std.), Zeiten und Preise wie bei der Hinreise vor dem Buchen prüfen.",
+      "Variante Bus: Suvarnabhumi–Trat dauert ca. 5 Std. und kostet ab ca. 290 THB (Cherdchai Tour), Abfahrt ab Trat entsprechend früher.",
+      "Wenn der Weiterflug von BKK am Abend geht, reicht der Nachmittagsflug aus Trat nur mit Puffer: Zwischen Landung in BKK und Abflug mindestens 3 Std. einplanen."
+    ],
+    "quellen": [["12Go: Trat nach Suvarnabhumi", "https://12go.com/en/travel/trat/suvarnabhumi-airport?z=7173817"], ["Busonlineticket: Trat–Suvarnabhumi", "https://www.busonlineticket.co.th/booking/trat-to-suvarnabhumi-airport-bus-tickets"], ["I am Koh Chang: Trat Airport", "https://iamkohchang.com/getting-here/trat-airport.html"]]
   },
   "straende": [
     {"name": "White Sand Beach (Hat Sai Khao)", "pro": ["Größter und beliebtester Strand der Insel", "Viele Restaurants, Bars, Livemusik", "Viel Auswahl bei Unterkünften, schon ab ca. 25 $"], "contra": ["Am vollsten", "Abends laut, je nach Lage"]},
@@ -167,7 +199,7 @@ ul{margin:6px 0 0;padding-left:20px;font-size:15px}
   "infos": [
     ["🛵", "Roller", "Auf der Insel gibt es viele Steigungen, Roller nur mit Helm und Führerschein fahren."],
     ["💵", "Bargeld", "Fähre, Sammeltaxis und kleine Läden meist nur bar."],
-    ["⛴️", "Rückreise", "Rückflug aus Trat oder Fähre und Bus nach Bangkok rechtzeitig planen, Datum steht noch offen."]
+    ["⛴️", "Rückreise", "Rückflug am 27.12.: Fähre, Transfer und Anschluss mit Puffer planen (siehe Reise)."]
   ]
 }
 </script>
@@ -180,8 +212,6 @@ const link = ([t, l]) => `<a href="${esc(l)}" target="_blank" rel="noopener">${e
 $('#titel').textContent = D.titel;
 $('#untertitel').textContent = D.untertitel;
 $('#version').textContent = D.stand;
-$('#jump').innerHTML = [['anreise','✈️ Anreise'],['straende','🏖️ Strände'],['hotels','🏨 Hotels'],['aktiv','🎒 Aktivitäten'],['wetter','☀️ Wetter']]
-  .map(([id, t]) => `<a class="chip" href="#${id}">${t}</a>`).join('');
 
 $('#ueberblick').innerHTML = `<p style="margin:0 0 8px">${esc(D.ueberblick.text)}</p>
   <table>${D.ueberblick.zahlen.map(([k, v]) => `<tr><td style="color:var(--muted);width:36%">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>`;
@@ -195,6 +225,9 @@ $('#flug').innerHTML = `<div class="card">
   <div class="src">Quellen: ${F.quellen.map(link).join(' · ')}</div>
 </div>`;
 
+const R = D.rueckreise;
+$('#rueckreise').innerHTML = `<div class="card"><div class="warn">${esc(R.hinweis)}</div><ul>${R.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+  <div class="src">Quellen: ${R.quellen.map(link).join(' · ')}</div></div>`;
 $('#strand').innerHTML = `<div class="cols">${D.straende.map(s => `<div class="card" style="margin:0">
   <h3>${esc(s.name)}</h3>
   <ul>${s.pro.map(x => `<li>👍 ${esc(x)}</li>`).join('')}${s.contra.map(x => `<li>👎 ${esc(x)}</li>`).join('')}</ul>
@@ -217,6 +250,21 @@ $('#aktivitaeten').innerHTML = D.aktivitaeten.map(a => `<div class="card"><h3>${
 $('#wetterbox').innerHTML = `<p style="margin:0">${esc(D.wetter)}</p><div class="wx" id="wx" style="margin-top:6px"></div>
   <div class="src">Quellen: ${D.wetterQuellen.map(link).join(' · ')}</div>`;
 $('#infos').innerHTML = D.infos.map(([i, t, x]) => `<p style="margin:4px 0"><span>${i}</span> <b>${esc(t)}:</b> ${esc(x)}</p>`).join('');
+
+// Tabs (Tab steht in der Adresse, z. B. #hotels)
+const TABS = ['reise', 'straende', 'hotels', 'aktiv', 'wetter'];
+function show(tab){
+  if (!TABS.includes(tab)) tab = 'reise';
+  document.querySelectorAll('section').forEach(x => x.classList.toggle('active', x.id === 'tab-' + tab));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  try { location.hash = b.dataset.tab; } catch (e) {}
+  show(b.dataset.tab);
+}));
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
 
 // Vorhersage Koh Chang (Open-Meteo, ohne Schlüssel); erst verfügbar, wenn die Tage in Reichweite sind
 (async () => {
