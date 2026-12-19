@@ -104,7 +104,7 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
   </section>
   <section id="tab-karte">
     <h2>Karte</h2>
-    <p class="note">Alle Orte auf einen Blick. Gelb umrandete Pins sind Michis Favoriten. Pins mit „Lage ungefähr“ sind nicht exakt gesetzt.</p>
+    <p class="note">Alle Orte auf einen Blick. Gelb umrandete Pins sind Favoriten und Tipps (Michi, Uwe). Pins mit „Lage ungefähr“ sind nicht exakt gesetzt.</p>
     <div class="filterbar" id="map-filter" role="toolbar" aria-label="Karte filtern"></div>
     <div id="map"></div>
   </section>
@@ -130,7 +130,7 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
 {
  "titel": "Michi · Koh Chang",
  "untertitel": "Sa 19.12. bis Sa 27.12.2026 · Koh Chang",
- "stand": "Version 1.10 · Stand 19.12.2026",
+ "stand": "Version 1.11 · Stand 19.12.2026",
  "ueberblick": {
   "text": "Gebucht sind der Flug PG 307 am Sa 19.12. (Abflug BKK 16:30, Ankunft Trat ca. 17:30) und das Macura Resort bis zum 27.12. Offen ist die Rückreise am Sa 27.12.: Michi will per Bus nach Bangkok, Ankunft bei der Khaosan Road.",
   "zahlen": [
@@ -362,8 +362,8 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
     },
     {
      "icon": "🐘",
-     "name": "Elefanten",
-     "text": "Nur ohne Reiten, Ketten und Shows. Für Koh Chang fand sich ein Anbieter, der Beobachten, Füttern und Baden anbietet. Baden wird oft kritisiert, deshalb vorher beim Anbieter nachfragen oder darauf verzichten.",
+     "name": "Elefanten ohne Reiten: Elephant Koh Chang",
+     "text": "Ein Anbieter für Beobachten, Füttern und Spaziergang mit den Elefanten, ohne Reiten. Halbtagesprogramm laut Verzeichnis ca. 1.500–2.500 THB p. P., kleine Gruppen, Hotelabholung meist inklusive, in der Hochsaison mindestens einen Tag vorher buchen. Die Elefanten leben laut Beschreibung halbnatürlich mit Waldzugang. Das Baden im Fluss wird anderswo oft kritisiert, deshalb vorher beim Anbieter nach Ablauf und Kontakt fragen. Angaben stammen aus einem Verzeichnis, nicht vom Anbieter selbst.",
      "quellen": [
       [
        "Khaosan Road: Elephant Koh Chang",
@@ -373,7 +373,28 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
        "Lonely Planet: Ethische Elefantenerlebnisse",
        "https://www.lonelyplanet.com/articles/how-to-choose-a-responsible-elephant-tourism-experience-in-thailand"
       ]
-     ]
+     ],
+     "karte": "elefant"
+    },
+    {
+     "icon": "🐘",
+     "name": "Elefantencamps mit Reiten (eher meiden)",
+     "text": "Auf Koh Chang gibt es mehrere klassische Camps. Klong Son Elephant Camp (Google nur 3,1 bei ca. 670 Bewertungen) bietet Füttern, Reiten und Schwimmen, ein Besucher nennt es eine Farm, kein Schutzgebiet. Bei Ban Kwan Chang widersprechen sich die Bewertungen (Füttern und Baden gelobt, andere warnen vor Reiten und Ketten). Zu Ban Chang Thai gibt es Berichte über angekettete Elefanten am Eingang. Der Autor des Inselguides würde nicht mehr reiten. Wenn überhaupt, dann nur Füttern und ohne Reiten. Wilde Elefanten sind im Dschungel kaum zu sehen.",
+     "quellen": [
+      [
+       "I am Koh Chang: Elefantencamps",
+       "https://iamkohchang.com/activities/elephant-camps.html"
+      ],
+      [
+       "Tripadvisor: Ban Kwan Chang",
+       "https://www.tripadvisor.co.uk/ShowUserReviews-g580110-d2000958-r808067073-Ban_Kwan_Chang-Ko_Chang_Trat_Province.html"
+      ],
+      [
+       "Tripadvisor: Ban Chang Thai",
+       "https://www.tripadvisor.com/Attraction_Review-g580110-d2414801-Reviews-Ban_Chang_Thai_Elephant_Camp-Ko_Chang_Trat_Province.html"
+      ]
+     ],
+     "karte": "klongson"
     }
    ]
   },
@@ -554,6 +575,14 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
    "titel": "Entspannen und Aussicht",
    "eintraege": [
     {
+     "icon": "⛺",
+     "name": "Sahngad Café & Camping (White Sand Beach)",
+     "text": "Café mit Campingplatz am White Sand Beach, im Gelände der Sai Khao Inn. Google Maps: 4,7 Sterne (ca. 190 Bewertungen), Rezensionen heben Meer, Atmosphäre und Sonnenuntergang hervor. Uwe erinnert sich an Kapsel-Zelte zum Übernachten, das ließ sich online nicht bestätigen. Öffnungszeiten und Übernachtung vor Ort oder per Facebook prüfen (die Seite heißt „Sahngad Cafe & Camping Kohchang“).",
+     "maps": "https://www.google.com/maps/search/?api=1&query=12.1038225,102.2745533",
+     "fav": "⭐ Uwes Tipp",
+     "karte": "sahngad"
+    },
+    {
      "icon": "🌄",
      "name": "Rasta View",
      "text": "Kleines Café und Bar auf einer Klippe an der Südküste, wenige Minuten vom Bang-Bao-Pier. Hängematten, günstig, Google 4,6 (ca. 1.600), laut Maps bis 21 Uhr. Am schönsten zum Sonnenuntergang, der Service ist langsam. Passt gut zu Bang Bao.",
@@ -574,6 +603,22 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
      "maps": "https://maps.app.goo.gl/4pSaZBrjfdQQpSgKA",
      "fav": true,
      "karte": "rasta"
+    },
+    {
+     "icon": "☕",
+     "name": "Sylvie Café (Klippe über Kai Bae)",
+     "text": "Café des SYLVAN-Resorts auf der Klippe über Kai Bae, wenige Meter hinter dem Kai-Bae-Aussichtspunkt. Google 4,6 Sterne (ca. 1.840). Nach Angaben des Resorts morgens (ca. 9–11 Uhr) häufig Nashornvögel an der Terrasse, Öffnung laut Resort Nov–Apr 9–19 Uhr. Kapsel-Zelte oder Übernachtung im Café wurden nicht gefunden (das Resort selbst hat Zimmer).",
+     "quellen": [
+      [
+       "SYLVAN: Sylvie Café",
+       "https://sylvankohchang.com/sylvie-cafe/"
+      ],
+      [
+       "Visit Thailand Today: Kai Bae Viewpoint",
+       "https://www.visitthailandtoday.com/activities-tours/koh-chang/kai-bae-viewpoint"
+      ]
+     ],
+     "karte": "sylvie"
     },
     {
      "icon": "🌅",
@@ -646,11 +691,11 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
    "id": "macura",
    "name": "Macura Resort",
    "typ": "unterkunft",
-   "lat": 12.087,
-   "lng": 102.278,
+   "lat": 12.0869,
+   "lng": 102.2797,
    "text": "Michis Unterkunft, 19.–27.12. Ca. 7 Gehminuten von Pearl Beach, ca. 2 km von White Sand.",
    "maps": null,
-   "ca": true
+   "ca": false
   },
   {
    "id": "whitesand",
@@ -666,21 +711,21 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
    "id": "pearl",
    "name": "Pearl Beach",
    "typ": "strand",
-   "lat": 12.089,
-   "lng": 102.276,
+   "lat": 12.0823,
+   "lng": 102.2758,
    "text": "Steiniger Küstenstreifen, zum Baden weniger geeignet.",
    "maps": null,
-   "ca": true
+   "ca": false
   },
   {
    "id": "chaichet",
    "name": "Chai Chet / Klong Prao",
    "typ": "strand",
-   "lat": 12.07,
-   "lng": 102.282,
+   "lat": 12.0669,
+   "lng": 102.2804,
    "text": "Ein langer Strand über 3 km, Chai Chet im Norden lebhaft, Klong Prao größer.",
    "maps": null,
-   "ca": true
+   "ca": false
   },
   {
    "id": "klongprao",
@@ -716,11 +761,11 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
    "id": "bailan",
    "name": "Bailan Beach",
    "typ": "strand",
-   "lat": 11.989,
-   "lng": 102.305,
+   "lat": 11.9923,
+   "lng": 102.2984,
    "text": "Kaum erschlossen, ruhig, vom Dschungel umgeben.",
    "maps": null,
-   "ca": true
+   "ca": false
   },
   {
    "id": "lonely",
@@ -786,21 +831,21 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
    "id": "klongplu",
    "name": "Klong-Plu-Wasserfall",
    "typ": "natur",
-   "lat": 12.0658,
-   "lng": 102.3141,
-   "text": "Eintritt Nationalpark ca. 200 THB, ca. 600 m Waldweg. Lage ungefähr.",
+   "lat": 12.0653,
+   "lng": 102.3137,
+   "text": "Google 4,4 (ca. 3.250), Eintritt Nationalpark ca. 200 THB, ca. 600 m Waldweg.",
    "maps": null,
-   "ca": true
+   "ca": false
   },
   {
    "id": "thanmayom",
    "name": "Than-Mayom-Wasserfall",
    "typ": "natur",
-   "lat": 12.023,
-   "lng": 102.36,
-   "text": "Ostseite, Eintritt wie Klong Plu (ein Ticket am selben Tag). Lage ungefähr.",
+   "lat": 12.0765,
+   "lng": 102.3674,
+   "text": "Ostseite, Eintritt wie Klong Plu (ein Ticket am selben Tag).",
    "maps": null,
-   "ca": true
+   "ca": false
   },
   {
    "id": "chaolueam",
@@ -816,21 +861,21 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
    "id": "munnai",
    "name": "Koh Mun Nai (Kajak)",
    "typ": "wasser",
-   "lat": 12.03,
-   "lng": 102.284,
-   "text": "Ca. 1 km vor Kai Bae, mit dem Kajak erreichbar. Lage ungefähr.",
+   "lat": 12.0161,
+   "lng": 102.2831,
+   "text": "Insel vor Kai Bae, mit dem Kajak erreichbar.",
    "maps": null,
-   "ca": true
+   "ca": false
   },
   {
    "id": "nachtmarkt",
    "name": "Nachtmarkt White Sand",
    "typ": "essen",
-   "lat": 12.103,
-   "lng": 102.274,
-   "text": "Ab Sonnenuntergang: Seafood, Grillspieße, Pad Thai. Lage ungefähr.",
+   "lat": 12.1061,
+   "lng": 102.2725,
+   "text": "Ab Sonnenuntergang: Seafood, Grillspieße, Pad Thai.",
    "maps": null,
-   "ca": true
+   "ca": false
   },
   {
    "id": "bum",
@@ -891,6 +936,46 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
    "text": "⭐ Google 5,0 (ca. 90), laut Maps bis 24 Uhr.",
    "maps": "https://maps.app.goo.gl/Xdd4np9XBWmxBNQk9",
    "ca": false
+  },
+  {
+   "id": "sahngad",
+   "name": "Sahngad Café & Camping (White Sand)",
+   "typ": "aussicht",
+   "lat": 12.1038,
+   "lng": 102.2746,
+   "text": "⭐ Café mit Camping am White Sand Beach, Google 4,7 (ca. 190), Rezensionen nennen Meer, Atmosphäre und Sonnenuntergang.",
+   "maps": null,
+   "ca": false
+  },
+  {
+   "id": "sylvie",
+   "name": "Sylvie Café (über Kai Bae)",
+   "typ": "aussicht",
+   "lat": 12.0162,
+   "lng": 102.2915,
+   "text": "Café auf der Klippe über Kai Bae (SYLVAN), Google 4,6 (ca. 1.840), morgens Nashornvögel.",
+   "maps": null,
+   "ca": false
+  },
+  {
+   "id": "elefant",
+   "name": "Elephant Koh Chang (ohne Reiten)",
+   "typ": "tiere",
+   "lat": 12.0453,
+   "lng": 102.2986,
+   "text": "Beobachten, füttern, mit den Elefanten gehen. Lage ungefähr (aus Plus Code).",
+   "maps": null,
+   "ca": true
+  },
+  {
+   "id": "klongson",
+   "name": "Klong Son Elephant Camp (mit Reiten)",
+   "typ": "tiere",
+   "lat": 12.1151,
+   "lng": 102.2996,
+   "text": "Google nur 3,1 (ca. 670), bietet Reiten an. Eher nicht empfohlen.",
+   "maps": null,
+   "ca": false
   }
  ],
  "typen": [
@@ -908,6 +993,11 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
    "natur",
    "💦",
    "Natur"
+  ],
+  [
+   "tiere",
+   "🐘",
+   "Elefanten"
   ],
   [
    "wasser",
@@ -994,7 +1084,7 @@ $('#strand2').innerHTML = D.strandWeitere.map(b => `<div class="card"><h3>${b.fa
   ${b.maps ? `<div class="links">${b.maps.map(([t, u]) => mapsLink(t + ' in Google Maps', u)).join(' · ')}</div>` : ''}
   ${mapBtn(b.karte)}${srcs(b.quellen)}</div>`).join('') + `<div class="card">${srcs(D.strandQuellen2)}</div>`;
 
-$('#aktivitaeten').innerHTML = D.rubriken.map(r => `<h2>${r.icon} ${esc(r.titel)}</h2>` + r.eintraege.map(a => `<div class="card"><h3>${a.icon} ${esc(a.name)}${a.fav ? '<span class="fav-badge">⭐ Michis Favorit</span>' : ''}</h3>
+$('#aktivitaeten').innerHTML = D.rubriken.map(r => `<h2>${r.icon} ${esc(r.titel)}</h2>` + r.eintraege.map(a => `<div class="card"><h3>${a.icon} ${esc(a.name)}${a.fav ? `<span class="fav-badge">${a.fav === true ? '⭐ Michis Favorit' : esc(a.fav)}</span>` : ''}</h3>
   <p style="margin:4px 0 0;font-size:15px">${esc(a.text)}</p>
   ${a.maps ? `<div class="links">${mapsLink('In Google Maps öffnen', a.maps)}</div>` : ''}
   ${mapBtn(a.karte)}${srcs(a.quellen)}</div>`).join('')).join('');
