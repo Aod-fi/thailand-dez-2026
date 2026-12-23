@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
 <title>Michi · Koh Chang</title>
 <meta name="theme-color" content="#0f6b6b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14201f" media="(prefers-color-scheme: dark)">
@@ -81,13 +82,9 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
 </header>
 <main>
   <section id="tab-reise" class="active">
-    <h2>Überblick</h2>
-    <div class="card" id="ueberblick"></div>
-    <h2>Gebucht</h2>
-    <div class="card" id="unterkunft"></div>
-    <h2 id="anreise">Hinreise Sa 19.12.</h2>
+    <h2 id="anreise">Anreise nach Koh Chang</h2>
     <div id="flug"></div>
-    <h2 id="rueck">Rückreise Sa 27.12.</h2>
+    <h2 id="rueck">Zurück nach Bangkok</h2>
     <div id="rueckreise"></div>
   </section>
   <section id="tab-straende">
@@ -129,41 +126,10 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
 <script type="application/json" id="michi-data">
 {
  "titel": "Michi · Koh Chang",
- "untertitel": "Sa 19.12. bis Sa 27.12.2026 · Koh Chang",
- "stand": "Version 1.12 · Stand 20.12.2026",
- "ueberblick": {
-  "text": "Gebucht sind der Flug PG 307 am Sa 19.12. (Abflug BKK 16:30, Ankunft Trat ca. 17:30) und das Macura Resort bis zum 27.12. Offen ist die Rückreise am Sa 27.12.: Michi will per Bus nach Bangkok, Ankunft bei der Khaosan Road.",
-  "zahlen": [
-   [
-    "Flug",
-    "PG 307, gebucht, Sa 19.12., ab BKK 16:30"
-   ],
-   [
-    "Unterkunft",
-    "Macura Resort, 19.–27.12., gebucht"
-   ],
-   [
-    "Rückreise",
-    "Sa 27.12., offen: Bus nach Khaosan Road"
-   ]
-  ]
- },
- "unterkunft": {
-  "name": "Macura Resort",
-  "text": "Michis Unterkunft vom 19. bis 27.12. (gebucht). Laut Buchungsportalen ca. 7 Gehminuten von Pearl Beach und ca. 2 km (3 Min. Fahrt) von White Sand Beach, die Angaben weichen leicht ab. Der Nachtmarkt an der White Sand Beach ist gut erreichbar, nach Kai Bae braucht man Roller oder Taxi.",
-  "quellen": [
-   [
-    "Booking.com",
-    "https://booking.com/hotel/th/macura-resort.en-gb.html"
-   ],
-   [
-    "Trip.com",
-    "https://nz.trip.com/hotels/koh-chang-hotel-detail-4396517/macura-resort"
-   ]
-  ]
- },
+ "untertitel": "Tipps für Koh Chang",
+ "stand": "Version 1.13 · Stand 23.12.2026",
  "flug": {
-  "hinweis": "Michi hat PG 307 gebucht: Abflug BKK am Sa 19.12. um 16:30, Ankunft in Trat ca. 17:30 (geschätzt aus der Flugdauer von ca. 1 Std.).",
+  "hinweis": "Anreise über den Flughafen Trat, von Bangkok ca. 1 Std. Flug.",
   "punkte": [
    "Weg zur Insel: Flughafen Trat → Pier Ao Thammachat → Fähre (25–40 Min., ca. 80–120 THB). Kombitickets ab ca. 20 $ (12Go) bis ca. 62 $ (Shared-Transfer). Gesamt ca. 3 Std.",
    "Letzte Fähre ab Ao Thammachat: dazu fanden sich keine verlässlichen Zeiten. Vorab den Transfer buchen und dem Hotel die späte Ankunft melden.",
@@ -185,13 +151,13 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
   ]
  },
  "rueckreise": {
-  "hinweis": "Michi fliegt am Sa 27.12. zurück (Ziel und Uhrzeit offen). Geplant ist die Rückreise per Bus oder Minivan von Koh Chang nach Bangkok, Ankunft bei der Khaosan Road. Alle Preise und Zeiten sind Richtwerte aus Portalen, vor Ort beim Anbieter prüfen.",
+  "hinweis": "Mit Bus oder Minivan von Koh Chang nach Bangkok. Alle Preise und Zeiten sind Richtwerte aus Portalen, vor Ort beim Anbieter prüfen.",
   "punkte": [
    "Minivan oder Bus mit Fähre von Koh Chang nach Bangkok: ca. 600–920 THB, ca. 7,5–9 Std. je nach Anbieter und Verkehr (inklusive Fähre).",
    "Ein Anbieter hat sein Büro an der Khaosan Road, das Ticket kostete laut Portal ca. 600 THB bei ca. 7,5 Std. Fahrzeit.",
    "Linienbus ab Trat nach Bangkok: ca. 309–375 THB, 5–9 Std. Den Ankunftsbahnhof vor dem Buchen prüfen, er liegt nicht unbedingt an der Khaosan Road.",
    "Auf der Insel: Fähre ab Ao Thammachat (ca. 25–40 Min., ca. 80–120 THB), danach weiter nach Trat bzw. zum Abfahrtspunkt. Früh losfahren und Puffer einplanen.",
-   "Wenn am 27.12. noch ein Flug ab BKK geht: Ankunft in Bangkok mit großem Puffer vor dem Abflug planen und die Fahrt von der Khaosan Road zum Flughafen einrechnen."
+   "Wer danach ab Bangkok fliegt: Ankunft mit großem Puffer planen und die Fahrt zum Flughafen einrechnen."
   ],
   "quellen": [
    [
@@ -256,7 +222,7 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
  "strandWeitere": [
   {
    "name": "Pearl Beach",
-   "text": "Steiniger Küstenstreifen zwischen White Sand und Klong Prao, laut Quellen zum Baden schwach, aber für einen kurzen Besuch ok. Michis Unterkunft liegt in der Nähe (ca. 7 Gehminuten).",
+   "text": "Steiniger Küstenstreifen zwischen White Sand und Klong Prao, laut Quellen zum Baden schwach, aber für einen kurzen Besuch ok.",
    "karte": "pearl"
   },
   {
@@ -672,16 +638,6 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
  ],
  "orte": [
   {
-   "id": "macura",
-   "name": "Macura Resort",
-   "typ": "unterkunft",
-   "lat": 12.0869,
-   "lng": 102.2797,
-   "text": "Michis Unterkunft, 19.–27.12. Ca. 7 Gehminuten von Pearl Beach, ca. 2 km von White Sand.",
-   "maps": null,
-   "ca": false
-  },
-  {
    "id": "whitesand",
    "name": "White Sand Beach",
    "typ": "strand",
@@ -954,11 +910,6 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
  ],
  "typen": [
   [
-   "unterkunft",
-   "🏨",
-   "Unterkunft"
-  ],
-  [
    "strand",
    "🏖️",
    "Strände"
@@ -1019,7 +970,7 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
   [
    "⛴️",
    "Rückreise",
-   "Rückflug am 27.12.: Fähre, Transfer und Anschluss mit Puffer planen (siehe Reise)."
+   "Fähre, Transfer und Anschluss mit Puffer planen (siehe Reise)."
   ]
  ]
 }
@@ -1040,9 +991,6 @@ const mapsLink = (t, u) => `<a href="${esc(u)}" target="_blank" rel="noopener">$
 $('#titel').textContent = D.titel;
 $('#untertitel').textContent = D.untertitel;
 $('#version').textContent = D.stand;
-$('#ueberblick').innerHTML = `<p style="margin:0 0 8px">${esc(D.ueberblick.text)}</p>
-  <table>${D.ueberblick.zahlen.map(([k, v]) => `<tr><td style="color:var(--muted);width:30%">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>`;
-$('#unterkunft').innerHTML = `<h3>🏨 ${esc(D.unterkunft.name)}</h3><p style="margin:4px 0 0;font-size:15px">${esc(D.unterkunft.text)}</p>${mapBtn('macura')}${srcs(D.unterkunft.quellen)}`;
 const F = D.flug;
 $('#flug').innerHTML = `<div class="card"><div class="warn">${esc(F.hinweis)}</div><ul>${F.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>${srcs(F.quellen)}</div>`;
 const R = D.rueckreise;
@@ -1122,10 +1070,10 @@ document.querySelectorAll('nav button').forEach(b => b.addEventListener('click',
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
 show(location.hash.slice(1));
 
-// Vorhersage Koh Chang (Open-Meteo, ohne Schlüssel); erst verfügbar, wenn die Tage in Reichweite sind
+// Vorhersage Koh Chang (Open-Meteo, ohne Schlüssel), nächste 7 Tage
 (async () => {
   try {
-    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=12.10&longitude=102.33&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FBangkok&start_date=2026-12-19&end_date=2026-12-25');
+    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=12.10&longitude=102.33&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FBangkok&forecast_days=7');
     if (!r.ok) return;
     const x = (await r.json()).daily; if (!x || !x.time) return;
     const ic = c => c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 82 ? '🌦️' : '⛈️';
